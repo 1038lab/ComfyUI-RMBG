@@ -78,6 +78,7 @@ AVAILABLE_MODELS = {
         "type": "ben3",
         "repo_id": "1038lab/BEN3",
         "files": {
+            "ben3.py": "ben3.py",
             "ben3.safetensors": "ben3.safetensors"
         },
         "cache_dir": "BEN3"
@@ -544,15 +545,21 @@ class BEN3Model(BaseModelLoader):
             self.clear_model()
 
             try:
+                cache_dir = self.get_cache_dir(model_name)
+                model_path = os.path.join(cache_dir, "ben3.py")
+                module_name = f"custom_ben3_model_{hash(model_path)}"
+
+                spec = importlib.util.spec_from_file_location(module_name, model_path)
+                ben3_module = importlib.util.module_from_spec(spec)
+                sys.modules[module_name] = ben3_module
                 try:
-                    from models.ben3 import DPTSegmentation
+                    spec.loader.exec_module(ben3_module)
                 except ImportError as import_err:
                     raise RuntimeError(
                         "BEN3 requires transformers >= 4.56.0 with DINOv3ViTModel support. Please upgrade transformers."
                     ) from import_err
 
-                cache_dir = self.get_cache_dir(model_name)
-                self.model = DPTSegmentation()
+                self.model = ben3_module.DPTSegmentation()
 
                 safetensors_path = os.path.join(cache_dir, "ben3.safetensors")
                 pth_path = os.path.join(cache_dir, "ben3.pth")
