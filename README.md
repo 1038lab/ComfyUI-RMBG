@@ -1,4 +1,18 @@
+<div align="center">
+
+<img src="assets/RMBG.svg" alt="ComfyUI-RMBG Logo" width="120" />
+
 # ComfyUI-RMBG
+
+<p>
+  <a href="https://github.com/1038lab/ComfyUI-RMBG/stargazers"><img src="https://img.shields.io/github/stars/1038lab/ComfyUI-RMBG?style=flat&logo=github&color=181717" alt="GitHub Stars" /></a>
+  <a href="https://huggingface.co/1038lab"><img src="https://img.shields.io/badge/Hugging%20Face-1038lab-FFD21E?style=flat&logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
+  <a href="https://www.youtube.com/@Ai-Lab-1038"><img src="https://img.shields.io/badge/YouTube-%40Ai--Lab--1038-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube" /></a>
+  <a href="https://registry.comfy.org/publishers/ailab/nodes/comfyui-rmbg"><img src="https://img.shields.io/badge/Comfy%20Registry-ComfyUI--RMBG-0066FF?style=flat" alt="Comfy Registry" /></a>
+  <a href="https://github.com/1038lab/ComfyUI-RMBG/blob/main/LICENSE"><img src="https://img.shields.io/github/license/1038lab/ComfyUI-RMBG?style=flat&color=blue" alt="License" /></a>
+</p>
+
+</div>
 
 A sophisticated ComfyUI custom node engineered for advanced image background removal and precise segmentation of objects, faces, clothing, and fashion elements. This tool leverages a diverse array of models, including AlphaAnything, RMBG-3.0, RMBG-2.0, VRMBG-3.0, MultiMatte, FeyNoBg, Finegrain Box Segmenter, INSPYRENET, BEN, BEN2, BEN3, BiRefNet, Lucida, SDMatte, SAM, SAM2, SAM3, Florence-2, YOLOv8/YOLO11, Big-Lama, and GroundingDINO, while also incorporating real-time background replacement, instant VRAM unloading, and enhanced edge detection for improved accuracy.
 
