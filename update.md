@@ -1,5 +1,19 @@
 # ComfyUI-RMBG Update Log
 
+## V3.5.0 (2026/12/07)
+### New Nodes
+- **AlphaAnything (`AILab_AlphaAnything`)** ([README Details](README.md#alphaanything) | [FLUX.2 Workflow](example_workflows/AlphaAnything_FLUX2_Klein_I2RGBA.json) | [Qwen-Edit Workflow](example_workflows/AlphaAnything_Qwen_Edit_I2RGBA.json)):
+  - **Extract Translucent Subjects & Clean Backgrounds (`i2rgba`)**: Pull out hair, pet fur, glass, reflections, smoke, or even a clean foreground-removed background layer from any photo by describing what you want.
+  - **Generate Native Transparent PNGs from Text (`t2rgba`)**: Disconnect `image` and generate transparent design assets directly from prompts without cutting out a white background afterward.
+  - **4 Model Options — Pick by Speed or License**:
+    - **FLUX.2 Klein 9B (`i2rgba` / `t2rgba`)**: Lightweight (~9 GB FP8), runs in **4 steps** on 12–16 GB GPUs *(FLUX Non-Commercial License)*.
+    - **Qwen-Image-Edit 2511 (`i2rgba`) & Qwen-Image 2512 (`t2rgba`)**: Stronger complex prompt & semantic understanding, **Apache-2.0** commercial-friendly *(~20 GB FP8, 20–50 steps or pair with a Lightning 4-step LoRA)*.
+  - **Plug-and-Play in ComfyUI**: Works in one node with ComfyUI's built-in `Load Diffusion Model`, `Load CLIP`, and `Load VAE` loaders; adapters auto-download from [WLuLi/AlphaAnything](https://huggingface.co/WLuLi/AlphaAnything) on first run.
+
+### Improvements
+- **BEN3 Model Support (`RMBG`)**: Added `BEN3` ([1038lab/BEN3](https://huggingface.co/1038lab/BEN3), Safetensors) to the `Remove Background (RMBG)` node with bundled `DPTSegmentation` architecture (`models/ben3.py`), CUDA FP16 inference, batch processing, and `transformers >= 4.56.0` / `5.x` compatibility.
+- **Localization Sync**: Synchronized 7-language UI translations (`en`, `zh`, `zh-TW`, `ja`, `ko`, `fr`, `ru`) across all 50 nodes.
+
 ## V3.4.0 (2026/11/23)
 ### New Nodes
 - **RMBG-3.0 (`AILab_RMBG3`)** ([README Details](README.md#rmbg-30) | [Workflow](example_workflows/RMBG_V3.json)):

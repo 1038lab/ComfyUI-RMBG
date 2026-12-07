@@ -1,8 +1,13 @@
 # ComfyUI-RMBG
 
-A sophisticated ComfyUI custom node engineered for advanced image background removal and precise segmentation of objects, faces, clothing, and fashion elements. This tool leverages a diverse array of models, including RMBG-3.0, RMBG-2.0, VRMBG-3.0, MultiMatte, FeyNoBg, Finegrain Box Segmenter, INSPYRENET, BEN, BEN2, BiRefNet, Lucida, SDMatte, SAM, SAM2, SAM3, Florence-2, YOLOv8/YOLO11, Big-Lama, and GroundingDINO, while also incorporating real-time background replacement, instant VRAM unloading, and enhanced edge detection for improved accuracy.
+A sophisticated ComfyUI custom node engineered for advanced image background removal and precise segmentation of objects, faces, clothing, and fashion elements. This tool leverages a diverse array of models, including AlphaAnything, RMBG-3.0, RMBG-2.0, VRMBG-3.0, MultiMatte, FeyNoBg, Finegrain Box Segmenter, INSPYRENET, BEN, BEN2, BEN3, BiRefNet, Lucida, SDMatte, SAM, SAM2, SAM3, Florence-2, YOLOv8/YOLO11, Big-Lama, and GroundingDINO, while also incorporating real-time background replacement, instant VRAM unloading, and enhanced edge detection for improved accuracy.
 
 ## News & Updates
+- **2026/12/07**: Update ComfyUI-RMBG to **v3.5.0** ( [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v350-20261207) )
+  - Added `AlphaAnything (RMBG)` ([README Details](#alphaanything) | [FLUX.2 Workflow](example_workflows/AlphaAnything_FLUX2_Klein_I2RGBA.json) | [Qwen-Edit Workflow](example_workflows/AlphaAnything_Qwen_Edit_I2RGBA.json)) — extract translucent foregrounds (glass, hair, fur, smoke) or clean background layers from photos (`i2rgba`), or generate transparent PNG assets directly from text (`t2rgba`), with 4 model options across FLUX.2 Klein 9B (fast 4-step) and Qwen-Image (Apache-2.0 commercial-friendly).
+  - Synchronized 7-language UI translations across all 50 nodes.
+  - **BEN3 Model Support (`RMBG`)**: Added `BEN3` ([1038lab/BEN3](https://huggingface.co/1038lab/BEN3)
+
 - **2026/11/23**: Update ComfyUI-RMBG to **v3.4.0** ( [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v340-20261123) )
 
 ![RMBG_V3](example_workflows/RMBG_V3.jpg)
@@ -200,12 +205,15 @@ https://github.com/user-attachments/assets/7faa00d3-bbe2-42b8-95ed-2c830a1ff04f
 
 ## Features
 - Background Removal (RMBG & RMBG-3.0 Nodes)
-  - Multiple models: RMBG-3.0 (FP8 / NVFP4 / BF16 via ComfyUI native `Fibo 2.0`), RMBG-2.0, INSPYRENET, BEN, BEN2
+  - Multiple models: RMBG-3.0 (FP8 / NVFP4 / BF16 via ComfyUI native `Fibo 2.0`), RMBG-2.0, INSPYRENET, BEN, BEN2, BEN3
   - Various background options (`Alpha` / `Color`), `refine_foreground`, and selective `unload_model`
   - Batch processing support
 
 - Promptable Alpha Matting (MultiMatte)
   - Text-prompted continuous alpha matting built on SAM 3 (`1038lab/MultiMatte`) for hair, glass, and semi-transparent subjects
+
+- Transparent Layer Extraction & RGBA Generation (AlphaAnything)
+  - All-in-one `AlphaAnything (RMBG)` node supporting 4 adapters: extract fine hairs, glass, smoke, or clean background layers from photos (`i2rgba`), or generate native transparent assets directly from text (`t2rgba`) using FLUX.2 Klein 9B (fast 4-step) or Qwen-Image (Apache-2.0)
   
 - Object Segmentation (Segment Node)
   - Text-prompted object detection
@@ -265,6 +273,7 @@ install requirment.txt in the ComfyUI-RMBG folder
 
 ### 4. Manually download the models:
 - Most models can be automatically downloaded to `ComfyUI/models/RMBG/` on first use. VRMBG-3.0 requires manual download due to official BRIA license terms.
+- AlphaAnything adapters ([WLuLi/AlphaAnything](https://huggingface.co/WLuLi/AlphaAnything)) auto-download into `/ComfyUI/models/RMBG/AlphaAnything/` on first run, paired with ComfyUI's native FLUX.2 Klein 9B or Qwen-Image / Qwen-Image-Edit `diffusion_models`, `text_encoders`, and `vae` (see [AlphaAnything Setup](#alphaanything) for direct links).
 - Manually download the RMBG-3.0 weights from [1038lab/RMBG-3.0](https://huggingface.co/1038lab/RMBG-3.0) (`RMBG-3.0-fp8.safetensors`, `RMBG-3.0-nvfp4.safetensors`, or `RMBG-3.0-bf16.safetensors`) into `/ComfyUI/models/diffusion_models/`, paired with `qwen3vl_4b` ([Comfy-Org/Qwen3-VL](https://huggingface.co/Comfy-Org/Qwen3-VL), `Load CLIP` type: `fibo2`) in `/ComfyUI/models/text_encoders/` and [`flux2-vae.safetensors`](https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors) in `/ComfyUI/models/vae/` (see [RMBG-3.0 Setup](#rmbg-30) for direct links).
 - Manually download the MultiMatte model from [1038lab/MultiMatte](https://huggingface.co/1038lab/MultiMatte) (`MultiMatte-bf16.safetensors`, `MultiMatte-fp8.safetensors`, or `MultiMatte.safetensors`) into `/ComfyUI/models/RMBG/MultiMatte` (or let the node auto-download on first run).
 - Manually download the RMBG-2.0 model by visiting this [link](https://huggingface.co/1038lab/RMBG-2.0), then download the files and place them in the `/ComfyUI/models/RMBG/RMBG-2.0` folder.
@@ -274,6 +283,7 @@ install requirment.txt in the ComfyUI-RMBG folder
 - Manually download the INSPYRENET models by visiting the [link](https://huggingface.co/1038lab/inspyrenet), then download the files and place them in the `/ComfyUI/models/RMBG/INSPYRENET` folder.
 - Manually download the BEN model by visiting the [link](https://huggingface.co/1038lab/BEN), then download the files and place them in the `/ComfyUI/models/RMBG/BEN` folder.
 - Manually download the BEN2 model by visiting the [link](https://huggingface.co/1038lab/BEN2), then download the files and place them in the `/ComfyUI/models/RMBG/BEN2` folder.
+- Manually download the BEN3 model by visiting the [link](https://huggingface.co/1038lab/BEN3), then download `ben3.safetensors` and place it in the `/ComfyUI/models/RMBG/BEN3` folder.
 - Manually download the BiRefNet-HR by visiting the [link](https://huggingface.co/1038lab/BiRefNet_HR), then download the files and place them in the `/ComfyUI/models/RMBG/BiRefNet-HR` folder.
 - Manually download the SAM models by visiting the [link](https://huggingface.co/1038lab/sam), then download the files and place them in the `/ComfyUI/models/SAM` folder.
 - Manually download the SAM2 models by visiting the [link](https://huggingface.co/1038lab/sam2), then download the files (e.g., `sam2.1_hiera_tiny.safetensors`, `sam2.1_hiera_small.safetensors`, `sam2.1_hiera_base_plus.safetensors`, `sam2.1_hiera_large.safetensors`) and place them in the `/ComfyUI/models/sam2` folder.
@@ -330,6 +340,45 @@ install requirment.txt in the ComfyUI-RMBG folder
 
 <details>
 <summary><h2>About Models</h2></summary>
+
+## AlphaAnything
+AlphaAnything ([WLuLi/AlphaAnything](https://huggingface.co/WLuLi/AlphaAnything)) lets you either pull clean transparent layers out of existing photos or generate brand-new transparent PNG assets directly from text — all inside the single **`AlphaAnything (RMBG)`** node ([FLUX.2 Klein Workflow](example_workflows/AlphaAnything_FLUX2_Klein_I2RGBA.json) | [Qwen-Image-Edit Workflow](example_workflows/AlphaAnything_Qwen_Edit_I2RGBA.json)):
+- **Extract transparent layers from any photo (`i2rgba`)**: Connect `Load Image` to `image` and describe what you want to keep (e.g., `"the main foreground subject"`, `"the glass bottle"`, `"the clean background"`). It preserves wispy hair, pet fur, translucent glass, reflections, and smoke — and can even extract a clean, foreground-removed background layer.
+- **Generate transparent assets from text (`t2rgba`)**: Leave `image` disconnected, pick a `t2rgba` option, and generate stickers, icons, glassware, flowers, or design elements with real alpha transparency directly from prompts — no white-background cleanup needed.
+- **Zero Dependency Hassle**: Works out of the box with ComfyUI's built-in `Load Diffusion Model`, `Load CLIP`, and `Load VAE` loaders (compatible with FP8/GGUF/BF16 weights). The matching adapter (~450 MB) downloads automatically into `ComfyUI/models/RMBG/AlphaAnything/` on first run.
+
+### Which Model Should I Choose?
+
+| Adapter | What It Does | Speed & VRAM | License | Best For |
+| :--- | :--- | :--- | :--- | :--- |
+| **`FLUX.2 Klein 9B - Image to RGBA (i2rgba)`** | Photo → transparent foreground or clean background layer *(needs `image`)* | **Fastest** (~9 GB FP8, **4 steps** on 12–16 GB GPUs) | Non-Commercial (FLUX) | Everyday cutouts of hair, fur, glass, smoke, or background removal |
+| **`FLUX.2 Klein 9B - Text to RGBA (t2rgba)`** | Text prompt → transparent PNG *(no `image` needed)* | **Fastest** (~9 GB FP8, **4 steps** on 12–16 GB GPUs) | Non-Commercial (FLUX) | Fast transparent assets, stickers, and design elements for personal use |
+| **`Qwen-Image-Edit 2511 - Image to RGBA (i2rgba)`** | Photo → semantic object or background layer extraction *(needs `image`)* | **Heavier** (~20 GB FP8, 20–50 steps or Lightning 4-step LoRA) | **Apache-2.0 (Commercial OK)** | Complex scenes needing precise text selection or commercial workflows |
+| **`Qwen-Image 2512 - Text to RGBA (t2rgba)`** | Text prompt → high-detail transparent PNG *(no `image` needed)* | **Heavier** (~20 GB FP8, 20–50 steps) | **Apache-2.0 (Commercial OK)** | Complex prompts, typography/graphics, and commercial asset generation |
+
+**Quick Pick**:
+- **Have an image to cut out / separate layers?** → Choose **`i2rgba`** (`image` connected). **Creating from text only?** → Choose **`t2rgba`** (`image` disconnected).
+- **Want the fastest speed on 12–16 GB GPUs (personal/non-commercial)?** → Choose **`FLUX.2 Klein 9B`**.
+- **Need commercial licensing (Apache-2.0) or stronger complex prompt understanding?** → Choose **`Qwen-Image`** / **`Qwen-Image-Edit`**.
+
+### Required Models & Setup
+Connect `Load Diffusion Model`, `Load CLIP`, and `Load VAE` directly to **`AlphaAnything (RMBG)`** using one of the two backbone families below:
+
+#### Option 1: FLUX.2 Klein 9B (Recommended for 4-Step Fast Extraction / Generation)
+| Component | ComfyUI Loader & Setting | Download (Click to Download) | Save To |
+| :--- | :--- | :--- | :--- |
+| **Diffusion Model** *(pick one)* | `Load Diffusion Model` | [flux-2-klein-9b-fp8.safetensors](https://huggingface.co/black-forest-labs/FLUX.2-klein-9b-fp8/resolve/main/flux-2-klein-9b-fp8.safetensors) *(4-step: `steps=4, cfg=1.0`)*<br>[flux-2-klein-base-9b-fp8.safetensors](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9b-fp8/resolve/main/flux-2-klein-base-9b-fp8.safetensors) *(Base: `steps=20–50, cfg=4.0`)* | `ComfyUI/models/diffusion_models/` |
+| **CLIP / Text Encoder** | `Load CLIP` (**Type: `flux2`**) | [qwen_3_8b_fp8mixed.safetensors](https://huggingface.co/Comfy-Org/Flux-2-Klein-9B/resolve/main/split_files/text_encoders/qwen_3_8b_fp8mixed.safetensors) *(or `qwen_3_8b.safetensors`)* | `ComfyUI/models/text_encoders/` |
+| **VAE** | `Load VAE` | [flux2-vae.safetensors](https://huggingface.co/Comfy-Org/Flux-2-Klein-9B/resolve/main/split_files/vae/flux2-vae.safetensors) *(NOT FLUX.1 `ae.sft`)* | `ComfyUI/models/vae/` |
+
+#### Option 2: Qwen-Image / Qwen-Image-Edit (Apache-2.0)
+| Component | ComfyUI Loader & Setting | Download (Click to Download) | Save To |
+| :--- | :--- | :--- | :--- |
+| **Diffusion Model** *(pick by task)* | `Load Diffusion Model` | **i2rgba**: [qwen_image_edit_2511_fp8mixed.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-Edit/resolve/main/split_files/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors)<br>**t2rgba**: [qwen_image_2512_fp8_e4m3fn.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image/resolve/main/split_files/diffusion_models/qwen_image_2512_fp8_e4m3fn.safetensors) | `ComfyUI/models/diffusion_models/` |
+| **CLIP / Text Encoder** | `Load CLIP` (**Type: `qwen_image`**) | [qwen_2.5_vl_7b_fp8_scaled.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors) | `ComfyUI/models/text_encoders/` |
+| **VAE** | `Load VAE` | [qwen_image_vae.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image/resolve/main/split_files/vae/qwen_image_vae.safetensors) | `ComfyUI/models/vae/` |
+
+> Recommended sampling settings for Qwen-Image / Qwen-Image-Edit: `steps = 20–50`, `cfg = 4.0` (or pair with a `Qwen-Image-Edit-2511-Lightning-4steps` LoRA for `steps = 4, cfg = 1.0`). Adapters auto-download from [WLuLi/AlphaAnything](https://huggingface.co/WLuLi/AlphaAnything).
 
 ## RMBG-3.0
 ![RMBG_V3](example_workflows/RMBG_V3.jpg)
@@ -389,6 +438,12 @@ BEN2 is a more advanced version of BEN, offering:
 - Better handling of complex scenes
 - Support for more image types
 - Suitable for batch processing
+
+## BEN3
+BEN3 (Background Erase Network 3) pairs a DINOv3 ViT-B/16 backbone with a multi-hypothesis DPT segmentation head and learned mask scoring (`1038lab/BEN3`):
+- Fine-detail foreground segmentation at 1024px resolution (requires `transformers >= 4.56.0`)
+- Multi-hypothesis mask prediction with automatic best-candidate selection
+- Native FP16 CUDA acceleration and batch processing support
 
 ## VRMBG-3.0
 VRMBG-3.0 is a dedicated temporal video and image sequence background matting model by BRIA AI:
@@ -507,6 +562,7 @@ GroundingDINO is a model for text-prompted object detection and segmentation, of
   - Ensure image outputs are connected and upstream nodes ran successfully
 
 ## Credits
+- AlphaAnything: https://huggingface.co/WLuLi/AlphaAnything (Code: https://github.com/WLuLi/AlphaAnything)
 - RMBG-3.0: https://huggingface.co/briaai/RMBG-3.0 (Quantized mirror: https://huggingface.co/1038lab/RMBG-3.0)
 - MultiMatte: https://huggingface.co/feyninc/multimatte (Mirror: https://huggingface.co/1038lab/MultiMatte)
 - RMBG-2.0: https://huggingface.co/briaai/RMBG-2.0
@@ -516,6 +572,7 @@ GroundingDINO is a model for text-prompted object detection and segmentation, of
 - INSPYRENET: https://github.com/plemeri/InSPyReNet
 - BEN: https://huggingface.co/PramaLLC/BEN
 - BEN2: https://huggingface.co/PramaLLC/BEN2
+- BEN3: https://huggingface.co/PramaLLC/BEN3 (Safetensors mirror: https://huggingface.co/1038lab/BEN3)
 - BiRefNet: https://huggingface.co/ZhengPeng7
 - Lucida: https://huggingface.co/egeorcun/lucida
 - SAM: https://huggingface.co/facebook/sam-vit-base
