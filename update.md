@@ -1,5 +1,11 @@
 # ComfyUI-RMBG Update Log
 
+## V3.5.1 (2026/12/07)
+### Fixes & Improvements
+- **BEN3 Model Loading Fix (`RMBG`)**: Fixed an issue where the `BEN3` model could fail to load on first use.
+- **Project Logo**: Added the new ComfyUI-RMBG logo.
+ <img width="150" alt="RMBG" src="/assets/RMBG.svg" className="dark:invert" />
+
 ## V3.5.0 (2026/12/07)
 ### New Nodes
 - **AlphaAnything (`AILab_AlphaAnything`)** ([README Details](README.md#alphaanything) | [FLUX.2 Workflow](example_workflows/AlphaAnything_FLUX2_Klein_I2RGBA.json) | [Qwen-Edit Workflow](example_workflows/AlphaAnything_Qwen_Edit_I2RGBA.json)):
