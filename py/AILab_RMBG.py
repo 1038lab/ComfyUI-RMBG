@@ -8,6 +8,7 @@
 # - INSPYRENET: MIT License (https://github.com/plemeri/InSPyReNet)
 # - BEN: Apache-2.0 License (https://huggingface.co/PramaLLC/BEN)
 # - BEN2: Apache-2.0 License (https://huggingface.co/PramaLLC/BEN2)
+# - BEN3: MIT License (https://huggingface.co/PramaLLC/BEN3)
 #
 # This integration script follows GPL-3.0 License.
 # When using or modifying this code, please respect both the original model licenses
@@ -72,6 +73,14 @@ AVAILABLE_MODELS = {
             "BEN2.py": "BEN2.py"
         },
         "cache_dir": "BEN2"
+    },
+    "BEN3": {
+        "type": "ben3",
+        "repo_id": "1038lab/BEN3",
+        "files": {
+            "ben3.safetensors": "ben3.safetensors"
+        },
+        "cache_dir": "BEN3"
     }
 }
 
@@ -526,6 +535,102 @@ class BEN2Model(BaseModelLoader):
         except Exception as e:
             handle_model_error(f"Error in BEN2 processing: {str(e)}")
 
+class BEN3Model(BaseModelLoader):
+    def __init__(self):
+        super().__init__()
+
+    def load_model(self, model_name):
+        if self.current_model_version != model_name:
+            self.clear_model()
+
+            try:
+                try:
+                    from models.ben3 import DPTSegmentation
+                except ImportError as import_err:
+                    raise RuntimeError(
+                        "BEN3 requires transformers >= 4.56.0 with DINOv3ViTModel support. Please upgrade transformers."
+                    ) from import_err
+
+                cache_dir = self.get_cache_dir(model_name)
+                self.model = DPTSegmentation()
+
+                safetensors_path = os.path.join(cache_dir, "ben3.safetensors")
+                pth_path = os.path.join(cache_dir, "ben3.pth")
+                if os.path.exists(safetensors_path):
+                    import safetensors.torch
+                    state_dict = safetensors.torch.load_file(safetensors_path, device="cpu")
+                elif os.path.exists(pth_path):
+                    state_dict = torch.load(pth_path, map_location="cpu", weights_only=True)
+                else:
+                    raise FileNotFoundError(f"Missing ben3.safetensors in {cache_dir}")
+
+                if hasattr(self.model.encoder, "model"):
+                    state_dict = {
+                        (f"encoder.model.{k[len('encoder.'):]}" if k.startswith("encoder.layer.") else k): v
+                        for k, v in state_dict.items()
+                    }
+
+                self.model.load_state_dict(state_dict, strict=True)
+                self.model.eval()
+                for param in self.model.parameters():
+                    param.requires_grad = False
+
+                torch.set_float32_matmul_precision('high')
+                if hasattr(device, "type") and device.type == "cuda":
+                    self.model.to(device=device, dtype=torch.float16)
+                else:
+                    self.model.to(device)
+                self.current_model_version = model_name
+
+            except Exception as e:
+                handle_model_error(f"Error loading BEN3 model: {str(e)}")
+
+    def process_image(self, images, model_name, params):
+        try:
+            self.load_model(model_name)
+
+            target_res = normalize_process_res(params["process_res"], step=128, minimum=256, maximum=2048)
+            transform_image = transforms.Compose([
+                transforms.Resize((target_res, target_res), interpolation=transforms.InterpolationMode.LANCZOS),
+                transforms.ToTensor(),
+                transforms.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
+            ])
+
+            if isinstance(images, torch.Tensor):
+                images = [images] if len(images.shape) == 3 else [img for img in images]
+
+            original_sizes = [tensor2pil(img).size for img in images]
+            input_tensors = [transform_image(tensor2pil(img).convert("RGB")).unsqueeze(0) for img in images]
+            input_batch = torch.cat(input_tensors, dim=0).to(device=device, dtype=torch.float32)
+
+            use_cuda_amp = hasattr(device, "type") and device.type == "cuda"
+            with torch.inference_mode():
+                if use_cuda_amp:
+                    with torch.autocast(device_type="cuda", dtype=torch.float16):
+                        pred_masks, aux_out = self.model(input_batch)
+                else:
+                    pred_masks, aux_out = self.model(input_batch)
+
+                pred_masks = torch.sigmoid(pred_masks)
+                best_idx = aux_out.argmax(dim=1)
+                batch_idx = torch.arange(pred_masks.shape[0], device=pred_masks.device)
+                best_masks = pred_masks[batch_idx, best_idx].float().cpu()
+
+            masks = []
+            for mask_tensor, (orig_w, orig_h) in zip(best_masks, original_sizes):
+                resized_mask = F.interpolate(
+                    mask_tensor.unsqueeze(0).unsqueeze(0),
+                    size=(orig_h, orig_w),
+                    mode='bilinear',
+                    align_corners=False
+                ).squeeze()
+                masks.append(tensor2pil(torch.clamp(resized_mask, 0.0, 1.0)))
+
+            return masks
+
+        except Exception as e:
+            handle_model_error(f"Error in BEN3 processing: {str(e)}")
+
 def refine_foreground(image_bchw, masks_b1hw):
     import cv2
     b, c, h, w = image_bchw.shape
@@ -570,14 +675,15 @@ class RMBG:
             "RMBG-2.0": RMBGModel(),
             "INSPYRENET": InspyrenetModel(),
             "BEN": BENModel(),
-            "BEN2": BEN2Model()
+            "BEN2": BEN2Model(),
+            "BEN3": BEN3Model()
         }
     
     @classmethod
     def INPUT_TYPES(s):
         tooltips = {
             "image": "Input image to be processed for background removal.",
-            "model": "Select the background removal model to use (RMBG-2.0, INSPYRENET, BEN).",
+            "model": "Select the background removal model to use (RMBG-2.0, INSPYRENET, BEN, BEN2, BEN3).",
             "sensitivity": "Adjust the strength of mask detection (higher values result in more aggressive detection).",
             "process_res": "Set the processing resolution (higher values require more VRAM and may increase processing time).",
             "mask_blur": "Specify the amount of blur to apply to the mask edges (0 for no blur, higher values for more blur).",
@@ -694,7 +800,7 @@ class RMBG:
                 
                 processed_masks.append(pil2tensor(mask_img_local))
             
-            if model_type in ("rmbg", "ben2"):
+            if model_type in ("rmbg", "ben2", "ben3"):
                 images_list = [img for img in image]
                 chunk_size = 4
                 for start in range(0, len(images_list), chunk_size):
