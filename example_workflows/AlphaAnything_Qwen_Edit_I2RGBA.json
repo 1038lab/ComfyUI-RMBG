@@ -1,0 +1,449 @@
+{
+  "id": "9a4e8c22-1d55-4f91-8a11-7e51d2b8c202",
+  "revision": 0,
+  "last_node_id": 8,
+  "last_link_id": 6,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "AILab_AlphaAnything",
+      "pos": [
+        420,
+        80
+      ],
+      "size": [
+        340,
+        480
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 3
+        },
+        {
+          "name": "image",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 4
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            5
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            6
+          ]
+        },
+        {
+          "name": "MASK_IMAGE",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "Node name for S&R": "AILab_AlphaAnything"
+      },
+      "widgets_values": [
+        "Qwen-Image-Edit 2511 - Image to RGBA (i2rgba)",
+        "the main foreground subject",
+        20,
+        4.0,
+        42,
+        "randomize",
+        1024,
+        1024,
+        1.0,
+        0,
+        0,
+        false,
+        true,
+        "Alpha",
+        "#222222"
+      ],
+      "widgets_values_named": {
+        "adapter": "Qwen-Image-Edit 2511 - Image to RGBA (i2rgba)",
+        "prompt": "the main foreground subject",
+        "steps": 20,
+        "cfg": 4.0,
+        "seed": 42,
+        "control_after_generate": "randomize",
+        "width": 1024,
+        "height": 1024,
+        "strength_model": 1.0,
+        "mask_blur": 0,
+        "mask_offset": 0,
+        "invert_output": false,
+        "background": "Alpha",
+        "background_color": "#222222",
+        "unload_model": true
+      },
+      "color": "#222e40",
+      "bgcolor": "#364254"
+    },
+    {
+      "id": 2,
+      "type": "UNETLoader",
+      "pos": [
+        40,
+        80
+      ],
+      "size": [
+        330,
+        82
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "qwen_image_edit_2511_fp8mixed.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "qwen_image_edit_2511_fp8mixed.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 3,
+      "type": "CLIPLoader",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        330,
+        106
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            2
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "qwen_image",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+        "type": "qwen_image",
+        "device": "default"
+      }
+    },
+    {
+      "id": 4,
+      "type": "VAELoader",
+      "pos": [
+        40,
+        345
+      ],
+      "size": [
+        330,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfy-core",
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "qwen_image_vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "qwen_image_vae.safetensors"
+      }
+    },
+    {
+      "id": 5,
+      "type": "AILab_LoadImage",
+      "pos": [
+        40,
+        445
+      ],
+      "size": [
+        330,
+        380
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            4
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "WIDTH",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "HEIGHT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "Node name for S&R": "AILab_LoadImage"
+      },
+      "widgets_values": [
+        "",
+        "example.png",
+        "lanczos",
+        0,
+        1,
+        "longest_side",
+        0,
+        "image"
+      ],
+      "widgets_values_named": {
+        "image_path_or_URL": "",
+        "image": "example.png",
+        "upscale_method": "lanczos",
+        "megapixels": 0,
+        "scale_by": 1,
+        "resize_mode": "longest_side",
+        "size": 0,
+        "upload": "image"
+      },
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 6,
+      "type": "AILab_ImagePreview",
+      "pos": [
+        820,
+        80
+      ],
+      "size": [
+        420,
+        380
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "Node name for S&R": "AILab_ImagePreview"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 7,
+      "type": "AILab_MaskPreview",
+      "pos": [
+        820,
+        495
+      ],
+      "size": [
+        420,
+        330
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "Node name for S&R": "AILab_MaskPreview"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 8,
+      "type": "MarkdownNote",
+      "pos": [
+        -380,
+        80
+      ],
+      "size": [
+        380,
+        560
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "# AlphaAnything (Qwen-Image-Edit 2511)\n\n## Required Models\n- **Diffusion Model** (`ComfyUI/models/diffusion_models/`): [qwen_image_edit_2511_fp8mixed.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-Edit/resolve/main/split_files/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors) *(or `qwen_image_edit_2511_bf16.safetensors`)*\n- **CLIP / Text Encoder** (`ComfyUI/models/text_encoders/`): [qwen_2.5_vl_7b_fp8_scaled.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors) — set **`type` = `qwen_image`**\n- **VAE** (`ComfyUI/models/vae/`): [qwen_image_vae.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image/resolve/main/split_files/vae/qwen_image_vae.safetensors)\n- **AlphaAnything Adapter**: Auto-downloads into `ComfyUI/models/RMBG/AlphaAnything/` on first run.\n\n## Quick Tips\n- **Image to RGBA (`i2rgba`)**: Connect `AILab_LoadImage` -> `image` and describe the subject or background layer to extract.\n- **Text to RGBA (`t2rgba`)**: Use `qwen_image_2512_fp8_e4m3fn.safetensors` with `Qwen-Image 2512 - Text to RGBA (t2rgba)` and disconnect `image`.\n- **Sampling**: Recommended `steps=20-50`, `cfg=4.0`."
+      ],
+      "widgets_values_named": {
+        "text": "# AlphaAnything (Qwen-Image-Edit 2511)\n\n## Required Models\n- **Diffusion Model** (`ComfyUI/models/diffusion_models/`): [qwen_image_edit_2511_fp8mixed.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image-Edit/resolve/main/split_files/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors) *(or `qwen_image_edit_2511_bf16.safetensors`)*\n- **CLIP / Text Encoder** (`ComfyUI/models/text_encoders/`): [qwen_2.5_vl_7b_fp8_scaled.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors) — set **`type` = `qwen_image`**\n- **VAE** (`ComfyUI/models/vae/`): [qwen_image_vae.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image/resolve/main/split_files/vae/qwen_image_vae.safetensors)\n- **AlphaAnything Adapter**: Auto-downloads into `ComfyUI/models/RMBG/AlphaAnything/` on first run.\n\n## Quick Tips\n- **Image to RGBA (`i2rgba`)**: Connect `AILab_LoadImage` -> `image` and describe the subject or background layer to extract.\n- **Text to RGBA (`t2rgba`)**: Use `qwen_image_2512_fp8_e4m3fn.safetensors` with `Qwen-Image 2512 - Text to RGBA (t2rgba)` and disconnect `image`.\n- **Sampling**: Recommended `steps=20-50`, `cfg=4.0`."
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      1,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      3,
+      0,
+      1,
+      1,
+      "CLIP"
+    ],
+    [
+      3,
+      4,
+      0,
+      1,
+      2,
+      "VAE"
+    ],
+    [
+      4,
+      5,
+      0,
+      1,
+      3,
+      "IMAGE"
+    ],
+    [
+      5,
+      1,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      6,
+      1,
+      1,
+      7,
+      0,
+      "MASK"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.75,
+      "offset": [
+        420,
+        60
+      ]
+    }
+  },
+  "version": 0.4,
+  "seed_widgets": {
+    "1": 4
+  }
+}
