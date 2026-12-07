@@ -4,6 +4,9 @@ A sophisticated ComfyUI custom node engineered for advanced image background rem
 
 ## News & Updates
 - **2026/12/07**: Update ComfyUI-RMBG to **v3.5.0** ( [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v350-20261207) )
+![BEN3](https://github.com/user-attachments/assets/bb0ef379-42da-4cf0-b923-8fb94a518ba1)
+
+  
   - Added `AlphaAnything (RMBG)` ([README Details](#alphaanything) | [FLUX.2 Workflow](example_workflows/AlphaAnything_FLUX2_Klein_I2RGBA.json) | [Qwen-Edit Workflow](example_workflows/AlphaAnything_Qwen_Edit_I2RGBA.json)) — extract translucent foregrounds (glass, hair, fur, smoke) or clean background layers from photos (`i2rgba`), or generate transparent PNG assets directly from text (`t2rgba`), with 4 model options across FLUX.2 Klein 9B (fast 4-step) and Qwen-Image (Apache-2.0 commercial-friendly).
   - Synchronized 7-language UI translations across all 50 nodes.
   - **BEN3 Model Support (`RMBG`)**: Added `BEN3` ([1038lab/BEN3](https://huggingface.co/1038lab/BEN3) )
