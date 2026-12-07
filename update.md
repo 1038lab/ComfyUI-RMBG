@@ -14,7 +14,7 @@
 
 ### Improvements
 ![BEN3](https://github.com/user-attachments/assets/56bad1de-3373-43b7-9482-e1c6df7a8c77) 
-- **BEN3 Model Support (`RMBG`)**: Added `BEN3` ([1038lab/BEN3](https://huggingface.co/1038lab/BEN3), Safetensors) to the `Remove Background (RMBG)` node with bundled `DPTSegmentation` architecture (`models/ben3.py`), CUDA FP16 inference, batch processing, and `transformers >= 4.56.0` / `5.x` compatibility.
+- **BEN3 Model Support (`RMBG`)**: Added `BEN3` ([1038lab/BEN3](https://huggingface.co/1038lab/BEN3), Safetensors) to the `Remove Background (RMBG)` node with `DPTSegmentation` architecture (`ben3.py`), CUDA FP16 inference, batch processing, and `transformers >= 4.56.0` / `5.x` compatibility.
 - **Localization Sync**: Synchronized 7-language UI translations (`en`, `zh`, `zh-TW`, `ja`, `ko`, `fr`, `ru`) across all 50 nodes.
 
 ## V3.4.0 (2026/11/23)
