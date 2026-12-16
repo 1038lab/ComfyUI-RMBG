@@ -1,0 +1,431 @@
+{
+  "id": "b1f2e3d4-7c8a-4b9e-9f1a-2c3d4e5f6a7b",
+  "revision": 0,
+  "last_node_id": 6,
+  "last_link_id": 10,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        -116.80795786284182,
+        80.00000000000001
+      ],
+      "size": [
+        605.3945654700219,
+        618.4944019171211
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [],
+      "widgets_values": [
+        "## Remove Background: BiRefNet V2 (RMBG)\n\nBiRefNet V2 returns an RGBA cutout plus the raw matte, preserving thin structures — hair strands, wires, and mesh — cleanly.\n\n**model** picks the checkpoint. **background** switches between transparent `Alpha` and solid `Color` compositing. Click **Advanced** to adjust **process_res**, **sensitivity**, **mask_blur**, **mask_offset** (positive expands, negative shrinks), **refine_foreground** (removes edge color fringes), and **unload_model**.\n\n| Model | Use it for |\n| --- | --- |\n| `BiRefNet-v2-DIS5K` (default, 596 MB) | General cutouts with fine detail |\n| `BiRefNet-v2-Lite-DIS5K` (68 MB) | Same task, ~2x faster, lower VRAM |\n| `BiRefNet-v2-HRSOD` (596 MB) | Large photos — raise **process_res** to 2048+ |\n| `BiRefNet-v2-COD` (596 MB) | Subjects that blend into their surroundings |\n\nReplace the sample photo in **Load Image (RMBG)**.\n\n## Model Links\n\n- [Hugging Face: 1038lab/BiRefNet-v2](https://huggingface.co/1038lab/BiRefNet-v2)\n\n**RMBG / BiRefNet-v2** *(auto-downloads on first run, or download manually)*\n\n- [birefnet_v2_dis5k.safetensors](https://huggingface.co/1038lab/BiRefNet-v2/resolve/main/birefnet_v2_dis5k.safetensors) (596 MB)\n- [birefnet_v2_lite_dis5k.safetensors](https://huggingface.co/1038lab/BiRefNet-v2/resolve/main/birefnet_v2_lite_dis5k.safetensors) (68 MB)\n- [birefnet_v2_hrsod.safetensors](https://huggingface.co/1038lab/BiRefNet-v2/resolve/main/birefnet_v2_hrsod.safetensors) (596 MB)\n- [birefnet_v2_cod.safetensors](https://huggingface.co/1038lab/BiRefNet-v2/resolve/main/birefnet_v2_cod.safetensors) (596 MB)\n\n## Model Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   └── 📂 RMBG/\n│       └── 📂 BiRefNet-v2/\n│           └── birefnet_v2_dis5k.safetensors\n```\n\n*(Also automatically reuses existing weights in `ComfyUI/models/background_removal/` without re-downloading.)*\n\n## Report Issue\n\nNote: Please update ComfyUI ([guide](https://docs.comfy.org/installation/update_comfyui)) and **ComfyUI-RMBG** to the latest version first.\n\n- Node / workflow issues: [ComfyUI-RMBG/issues](https://github.com/1038lab/ComfyUI-RMBG/issues)\n- Repository: [1038lab/ComfyUI-RMBG](https://github.com/1038lab/ComfyUI-RMBG)"
+      ],
+      "widgets_values_named": {
+        "text": "## Remove Background: BiRefNet V2 (RMBG)\n\nBiRefNet V2 returns an RGBA cutout plus the raw matte, preserving thin structures — hair strands, wires, and mesh — cleanly.\n\n**model** picks the checkpoint. **background** switches between transparent `Alpha` and solid `Color` compositing. Click **Advanced** to adjust **process_res**, **sensitivity**, **mask_blur**, **mask_offset** (positive expands, negative shrinks), **refine_foreground** (removes edge color fringes), and **unload_model**.\n\n| Model | Use it for |\n| --- | --- |\n| `BiRefNet-v2-DIS5K` (default, 596 MB) | General cutouts with fine detail |\n| `BiRefNet-v2-Lite-DIS5K` (68 MB) | Same task, ~2x faster, lower VRAM |\n| `BiRefNet-v2-HRSOD` (596 MB) | Large photos — raise **process_res** to 2048+ |\n| `BiRefNet-v2-COD` (596 MB) | Subjects that blend into their surroundings |\n\nReplace the sample photo in **Load Image (RMBG)**.\n\n## Model Links\n\n- [Hugging Face: 1038lab/BiRefNet-v2](https://huggingface.co/1038lab/BiRefNet-v2)\n\n**RMBG / BiRefNet-v2** *(auto-downloads on first run, or download manually)*\n\n- [birefnet_v2_dis5k.safetensors](https://huggingface.co/1038lab/BiRefNet-v2/resolve/main/birefnet_v2_dis5k.safetensors) (596 MB)\n- [birefnet_v2_lite_dis5k.safetensors](https://huggingface.co/1038lab/BiRefNet-v2/resolve/main/birefnet_v2_lite_dis5k.safetensors) (68 MB)\n- [birefnet_v2_hrsod.safetensors](https://huggingface.co/1038lab/BiRefNet-v2/resolve/main/birefnet_v2_hrsod.safetensors) (596 MB)\n- [birefnet_v2_cod.safetensors](https://huggingface.co/1038lab/BiRefNet-v2/resolve/main/birefnet_v2_cod.safetensors) (596 MB)\n\n## Model Storage Location\n\n```\n📂 ComfyUI/\n├── 📂 models/\n│   └── 📂 RMBG/\n│       └── 📂 BiRefNet-v2/\n│           └── birefnet_v2_dis5k.safetensors\n```\n\n*(Also automatically reuses existing weights in `ComfyUI/models/background_removal/` without re-downloading.)*\n\n## Report Issue\n\nNote: Please update ComfyUI ([guide](https://docs.comfy.org/installation/update_comfyui)) and **ComfyUI-RMBG** to the latest version first.\n\n- Node / workflow issues: [ComfyUI-RMBG/issues](https://github.com/1038lab/ComfyUI-RMBG/issues)\n- Repository: [1038lab/ComfyUI-RMBG](https://github.com/1038lab/ComfyUI-RMBG)"
+      },
+      "color": "#222",
+      "bgcolor": "#000"
+    },
+    {
+      "id": 2,
+      "type": "AILab_LoadImage",
+      "pos": [
+        533.142894731829,
+        80
+      ],
+      "size": [
+        1025.0452817835958,
+        893.1445639913219
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "a1ca256ce5ef3d2d990935415bad76c4269aa80d",
+        "Node name for S&R": "AILab_LoadImage",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            1,
+            5
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        },
+        {
+          "name": "WIDTH",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "HEIGHT",
+          "type": "INT",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "",
+        "image (3).png",
+        "lanczos",
+        0,
+        1,
+        "longest_side",
+        0,
+        "image"
+      ],
+      "widgets_values_named": {
+        "image_path_or_URL": "",
+        "image": "image (3).png",
+        "upscale_method": "lanczos",
+        "megapixels": 0,
+        "scale_by": 1,
+        "resize_mode": "longest_side",
+        "size": 0,
+        "upload": "image"
+      },
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 3,
+      "type": "AILab_BiRefNetV2",
+      "pos": [
+        1218.1881765154249,
+        1079.6999081560355
+      ],
+      "size": [
+        340,
+        174
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "a1ca256ce5ef3d2d990935415bad76c4269aa80d",
+        "Node name for S&R": "AILab_BiRefNetV2",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            2,
+            10
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": [
+            3
+          ]
+        },
+        {
+          "name": "MASK_IMAGE",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "BiRefNet-v2-DIS5K",
+        1024,
+        1,
+        0,
+        0,
+        false,
+        false,
+        false,
+        "Alpha",
+        "#222222"
+      ],
+      "widgets_values_named": {
+        "model": "BiRefNet-v2-DIS5K",
+        "process_res": 1024,
+        "sensitivity": 1,
+        "mask_blur": 0,
+        "mask_offset": 0,
+        "invert_output": false,
+        "refine_foreground": false,
+        "unload_model": false,
+        "background": "Alpha",
+        "background_color": "#222222"
+      },
+      "color": "#222e40",
+      "bgcolor": "#364254"
+    },
+    {
+      "id": 4,
+      "type": "AILab_ImagePreview",
+      "pos": [
+        1602.7444636400737,
+        1079.6999081560355
+      ],
+      "size": [
+        744.2534124905301,
+        468.9508378824114
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "a1ca256ce5ef3d2d990935415bad76c4269aa80d",
+        "Node name for S&R": "AILab_ImagePreview",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": []
+        }
+      ],
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 5,
+      "type": "AILab_MaskPreview",
+      "pos": [
+        2346.997876130604,
+        1079.6999081560355
+      ],
+      "size": [
+        750.7403802280138,
+        468.9508378824114
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "a1ca256ce5ef3d2d990935415bad76c4269aa80d",
+        "Node name for S&R": "AILab_MaskPreview",
+        "ue_properties": {
+          "widget_ue_connectable": {},
+          "version": "8.0.2",
+          "input_ue_unconnectable": {}
+        }
+      },
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [],
+      "widgets_values_named": {},
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    },
+    {
+      "id": 6,
+      "type": "AILab_ImageCompareView",
+      "pos": [
+        1602.7444636400737,
+        80
+      ],
+      "size": [
+        1494.9937927185438,
+        940.4011884520792
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "cnr_id": "comfyui-rmbg",
+        "ver": "a1ca256ce5ef3d2d990935415bad76c4269aa80d",
+        "Node name for S&R": "AILab_ImageCompareView",
+        "ue_properties": {
+          "version": "8.0.2",
+          "widget_ue_connectable": {},
+          "input_ue_unconnectable": {},
+          "title_regex": null,
+          "input_regex": null,
+          "group_regex": null,
+          "title_regex_invert": false,
+          "input_regex_invert": false,
+          "group_regex_invert": false,
+          "apply_to_unrepeated": 0,
+          "send_to_any": 0,
+          "string_to_combo": 0,
+          "repeated_type_rule": 0,
+          "group_restricted": 0,
+          "color_restricted": 0
+        },
+        "compareState": {
+          "opacity": 0.5647525366215936,
+          "splitX": 0.48049088667992845,
+          "splitY": 0.5,
+          "sideRatio": 0.5,
+          "diffThreshold": 38,
+          "images": [
+            {
+              "filename": "ailab_cmp_cmp_josql_00011_1.png",
+              "subfolder": "",
+              "type": "temp"
+            },
+            {
+              "filename": "ailab_cmp_cmp_josql_00012_2.png",
+              "subfolder": "",
+              "type": "temp"
+            }
+          ]
+        }
+      },
+      "inputs": [
+        {
+          "name": "image1",
+          "type": "IMAGE",
+          "link": 5
+        },
+        {
+          "name": "image2",
+          "type": "IMAGE",
+          "link": 10
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": null
+        },
+        {
+          "name": "DIFF_MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "left_right",
+        false
+      ],
+      "widgets_values_named": {
+        "mode": "left_right",
+        "match_size": false
+      },
+      "color": "#2e3e57",
+      "bgcolor": "#4b5b73"
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      3,
+      0,
+      "IMAGE"
+    ],
+    [
+      2,
+      3,
+      0,
+      4,
+      0,
+      "IMAGE"
+    ],
+    [
+      3,
+      3,
+      1,
+      5,
+      0,
+      "MASK"
+    ],
+    [
+      5,
+      2,
+      0,
+      6,
+      0,
+      "IMAGE"
+    ],
+    [
+      10,
+      3,
+      0,
+      6,
+      1,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ue_links": [],
+    "links_added_by_ue": [],
+    "ds": {
+      "scale": 0.7169365223733764,
+      "offset": [
+        614.7975108513609,
+        404.8148044249695
+      ]
+    },
+    "frontendVersion": "1.61.21",
+    "VHS_latentpreview": false,
+    "VHS_latentpreviewrate": 0,
+    "VHS_MetadataImage": true,
+    "VHS_KeepIntermediate": true
+  },
+  "version": 0.4,
+  "seed_widgets": {}
+}
