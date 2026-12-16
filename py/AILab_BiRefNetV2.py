@@ -102,15 +102,19 @@ def _resolve_model_path(model_name: str) -> str:
 def _load_birefnet_v2(ckpt_path: str):
     try:
         from comfy.bg_removal_model import load as load_bg_removal_model
+        import comfy.background_removal.birefnet_v2  # noqa: F401
     except ImportError as e:
         raise RuntimeError(
-            "BiRefNet V2 requires a newer version of ComfyUI with native `comfy.bg_removal_model` support. "
+            "BiRefNet V2 requires a newer version of ComfyUI with native BiRefNet V2 support. "
             "Please update ComfyUI and try again."
         ) from e
 
     bg_model = load_bg_removal_model(ckpt_path)
     if bg_model is None:
-        raise RuntimeError(f"Failed to load BiRefNet V2 model from: {ckpt_path}")
+        raise RuntimeError(
+            f"Failed to load BiRefNet V2 model from: {ckpt_path}. "
+            "The model file may be incomplete/corrupted or your ComfyUI core needs an update."
+        )
     return bg_model
 
 
