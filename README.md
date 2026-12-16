@@ -19,7 +19,7 @@ A sophisticated ComfyUI custom node engineered for advanced image background rem
 ## News & Updates
 - **2026/12/16**: Update ComfyUI-RMBG to **v3.6.0** ( [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v360-20261216) )
 
-![BiRefNet V2](example_workflows/BiRefNet_V2.png)
+![BiRefNet V2](example_workflows/BiRefNet_V2.jpg)
   - Added `BiRefNet V2 (RMBG)` ([README Details](#birefnet-v2) | [Workflow](example_workflows/BiRefNet_V2.json)) with 4 specialized checkpoints (`DIS5K`, `Lite-DIS5K`, `HRSOD`, `COD`) and native ComfyUI acceleration.
   - Fixed RGBA transparent comparison in `Image Compare (RMBG)` nodes (see [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v360-20261216) for full details).
 
