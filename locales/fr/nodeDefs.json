@@ -2715,5 +2715,165 @@
         "tooltip": "Image du masque"
       }
     }
+  },
+  "AILab_AlphaAnything": {
+    "display_name": "AlphaAnything (RMBG)",
+    "description": "Nœud tout-en-un AlphaAnything pour l'extraction de calques RGBA (i2rgba) et la génération transparente (t2rgba) via MODEL, CLIP et VAE natifs de ComfyUI.",
+    "inputs": {
+      "model": {
+        "name": "Modèle",
+        "tooltip": "Modèle de diffusion de base depuis Load Diffusion Model (FLUX.2 Klein 9B Base/4-step, Qwen-Image-2512 ou Qwen-Image-Edit-2511)."
+      },
+      "clip": {
+        "name": "CLIP",
+        "tooltip": "Encodeur texte correspondant (type=flux2 avec qwen_3_8b pour FLUX.2 Klein, ou type=qwen_image avec qwen_2.5_vl_7b pour Qwen-Image)."
+      },
+      "vae": {
+        "name": "VAE",
+        "tooltip": "VAE correspondant (flux2-vae.safetensors pour FLUX.2 Klein, ou qwen_image_vae.safetensors pour Qwen-Image)."
+      },
+      "adapter": {
+        "name": "Adaptateur",
+        "tooltip": "Adaptateur officiel AlphaAnything correspondant au modèle et à la tâche (i2rgba ou t2rgba)."
+      },
+      "prompt": {
+        "name": "Prompt",
+        "tooltip": "Pour i2rgba : décrivez le sujet à extraire (préfixe officiel ajouté automatiquement). Pour t2rgba : décrivez l'image transparente à générer."
+      },
+      "image": {
+        "name": "Image",
+        "tooltip": "Image d'entrée pour i2rgba. Laissez déconnecté pour t2rgba."
+      },
+      "steps": {
+        "name": "Étapes",
+        "tooltip": "Étapes d'échantillonnage (4 pour FLUX.2 Klein 9B 4-step ; 20-50 pour Base ou Qwen-Image)."
+      },
+      "cfg": {
+        "name": "CFG",
+        "tooltip": "Échelle CFG (1.0 pour FLUX.2 Klein 9B 4-step ; 4.0 pour Base ou Qwen-Image)."
+      },
+      "seed": {
+        "name": "Graine",
+        "tooltip": "Graine aléatoire pour l'échantillonnage."
+      },
+      "width": {
+        "name": "Largeur",
+        "tooltip": "Largeur de sortie pour t2rgba. Ignoré en mode i2rgba qui conserve le ratio d'origine."
+      },
+      "height": {
+        "name": "Hauteur",
+        "tooltip": "Hauteur de sortie pour t2rgba. Ignoré en mode i2rgba qui conserve le ratio d'origine."
+      },
+      "strength_model": {
+        "name": "Force du modèle",
+        "tooltip": "Multiplicateur appliqué au ratio alpha/rank calibré du LoRA (1.0 par défaut)."
+      },
+      "mask_blur": {
+        "name": "Flou du masque",
+        "tooltip": "Rayon de flou gaussien pour adoucir les bords du masque."
+      },
+      "mask_offset": {
+        "name": "Décalage du masque",
+        "tooltip": "Dilate (positif) ou érode (négatif) la bordure du masque en pixels."
+      },
+      "invert_output": {
+        "name": "Inverser la sortie",
+        "tooltip": "Inverse le masque alpha de sortie."
+      },
+      "background": {
+        "name": "Arrière-plan",
+        "tooltip": "Format de sortie : Alpha pour RGBA transparent, ou Color pour composer sur background_color."
+      },
+      "background_color": {
+        "name": "Couleur d'arrière-plan",
+        "tooltip": "Couleur hexadécimale utilisée lorsque le mode arrière-plan est Color."
+      },
+      "unload_model": {
+        "name": "Décharger le modèle",
+        "tooltip": "Libère le modèle de diffusion et le décodeur alpha de la VRAM après exécution."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "IMAGE",
+        "tooltip": "Tenseur IMAGE de sortie"
+      },
+      "1": {
+        "name": "MASK",
+        "tooltip": "Tenseur MASK de sortie"
+      },
+      "2": {
+        "name": "MASK_IMAGE",
+        "tooltip": "Tenseur MASK_IMAGE de sortie"
+      }
+    }
+  },
+  "AILab_BiRefNetV2": {
+    "display_name": "BiRefNet V2 (RMBG)",
+    "description": "Suppression d'arrière-plan haute précision avec BiRefNet V2 (DIS5K, Lite, COD, HRSOD) et accélération native ComfyUI.",
+    "inputs": {
+      "image": {
+        "name": "Image",
+        "tooltip": "Lot d'images d'entrée pour la suppression d'arrière-plan BiRefNet V2."
+      },
+      "model": {
+        "name": "Modèle",
+        "tooltip": "Sélectionnez la variante BiRefNet V2 (DIS5K général, Lite rapide, COD camouflé, HRSOD haute résolution)."
+      },
+      "process_res": {
+        "name": "Résolution de traitement",
+        "tooltip": "Résolution carrée d'inférence (multiple de 32). 1024 par défaut, plus élevée pour les détails fins."
+      },
+      "sensitivity": {
+        "name": "Sensibilité",
+        "tooltip": "Ajuste la force de détection du masque (valeurs basses pour renforcer le premier plan semi-transparent)."
+      },
+      "mask_blur": {
+        "name": "Flou du masque",
+        "tooltip": "Rayon de flou gaussien pour adoucir les bords du masque."
+      },
+      "mask_offset": {
+        "name": "Décalage du masque",
+        "tooltip": "Étend (positif) ou rétrécit (négatif) la bordure du masque en pixels."
+      },
+      "invert_output": {
+        "name": "Inverser la sortie",
+        "tooltip": "Inverse le masque de sortie."
+      },
+      "refine_foreground": {
+        "name": "Affiner le premier plan",
+        "tooltip": "Estimation rapide des couleurs du premier plan pour supprimer les franges de couleur."
+      },
+      "unload_model": {
+        "name": "Décharger le modèle",
+        "tooltip": "Décharge le modèle BiRefNet V2 de la VRAM après exécution."
+      },
+      "background": {
+        "name": "Arrière-plan",
+        "tooltip": "Format de sortie : Alpha pour PNG transparent, ou Color pour composer sur un fond uni.",
+        "options": {
+          "Alpha": "Alpha",
+          "Color": "Couleur"
+        }
+      },
+      "background_color": {
+        "name": "Couleur d'arrière-plan",
+        "tooltip": "Couleur hexadécimale utilisée lorsque le mode d'arrière-plan est défini sur Couleur."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "IMAGE",
+        "tooltip": "Image de premier plan avec transparence alpha ou fond uni."
+      },
+      "1": {
+        "name": "MASQUE",
+        "tooltip": "Masque alpha de premier plan généré."
+      },
+      "2": {
+        "name": "IMAGE_MASQUE",
+        "tooltip": "Visualisation RVB du masque de premier plan."
+      }
+    }
   }
 }

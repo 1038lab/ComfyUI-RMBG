@@ -2715,5 +2715,165 @@
         "tooltip": "Изображение маски"
       }
     }
+  },
+  "AILab_AlphaAnything": {
+    "display_name": "AlphaAnything (RMBG)",
+    "description": "Универсальный узел AlphaAnything для извлечения RGBA-слоёв (i2rgba) и генерации прозрачных изображений (t2rgba) через нативные MODEL, CLIP и VAE в ComfyUI.",
+    "inputs": {
+      "model": {
+        "name": "Модель",
+        "tooltip": "Базовая модель из Load Diffusion Model (FLUX.2 Klein 9B Base/4-step, Qwen-Image-2512 или Qwen-Image-Edit-2511)."
+      },
+      "clip": {
+        "name": "CLIP",
+        "tooltip": "Совместимый текстовый энкодер (type=flux2 с qwen_3_8b для FLUX.2 Klein, или type=qwen_image с qwen_2.5_vl_7b для Qwen-Image)."
+      },
+      "vae": {
+        "name": "VAE",
+        "tooltip": "Совместимый VAE (flux2-vae.safetensors для FLUX.2 Klein или qwen_image_vae.safetensors для Qwen-Image)."
+      },
+      "adapter": {
+        "name": "Адаптер",
+        "tooltip": "Официальный адаптер AlphaAnything для вашей модели и задачи (i2rgba или t2rgba)."
+      },
+      "prompt": {
+        "name": "Промпт",
+        "tooltip": "Для i2rgba: опишите объект или слой для извлечения (официальный префикс добавляется автоматически). Для t2rgba: опишите прозрачный объект."
+      },
+      "image": {
+        "name": "Изображение",
+        "tooltip": "Входное изображение для режима i2rgba. Оставьте отключённым для t2rgba."
+      },
+      "steps": {
+        "name": "Шаги",
+        "tooltip": "Шаги сэмплинга (4 для FLUX.2 Klein 9B 4-step; 20-50 для Base или Qwen-Image)."
+      },
+      "cfg": {
+        "name": "CFG",
+        "tooltip": "Сила CFG (1.0 для FLUX.2 Klein 9B 4-step; 4.0 для Base или Qwen-Image)."
+      },
+      "seed": {
+        "name": "Сид",
+        "tooltip": "Случайное зерно сэмплинга."
+      },
+      "width": {
+        "name": "Ширина",
+        "tooltip": "Ширина вывода для t2rgba. Игнорируется в i2rgba (сохраняются пропорции оригинала)."
+      },
+      "height": {
+        "name": "Высота",
+        "tooltip": "Высота вывода для t2rgba. Игнорируется в i2rgba (сохраняются пропорции оригинала)."
+      },
+      "strength_model": {
+        "name": "Сила модели",
+        "tooltip": "Множитель поверх откалиброванного масштаба LoRA alpha/rank (1.0 по умолчанию)."
+      },
+      "mask_blur": {
+        "name": "Размытие маски",
+        "tooltip": "Радиус размытия по Гауссу для смягчения краёв маски."
+      },
+      "mask_offset": {
+        "name": "Смещение маски",
+        "tooltip": "Расширение (плюс) или сжатие (минус) границы маски в пикселях."
+      },
+      "invert_output": {
+        "name": "Инвертировать вывод",
+        "tooltip": "Инвертирует выходную альфа-маску."
+      },
+      "background": {
+        "name": "Фон",
+        "tooltip": "Формат вывода: Alpha для прозрачного RGBA или Color для композитинга на background_color."
+      },
+      "background_color": {
+        "name": "Цвет фона",
+        "tooltip": "HEX-цвет фона для режима Color."
+      },
+      "unload_model": {
+        "name": "Выгрузить модель",
+        "tooltip": "Выгрузить диффузионную модель и альфа-декодер из VRAM после выполнения."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "IMAGE",
+        "tooltip": "Выходной тензор IMAGE"
+      },
+      "1": {
+        "name": "MASK",
+        "tooltip": "Выходной тензор MASK"
+      },
+      "2": {
+        "name": "MASK_IMAGE",
+        "tooltip": "Выходной тензор MASK_IMAGE"
+      }
+    }
+  },
+  "AILab_BiRefNetV2": {
+    "display_name": "BiRefNet V2 (RMBG)",
+    "description": "Высокоточное удаление фона с помощью BiRefNet V2 (DIS5K, Lite, COD, HRSOD) и нативного ускорения ComfyUI.",
+    "inputs": {
+      "image": {
+        "name": "Изображение",
+        "tooltip": "Пакет входных изображений для удаления фона с помощью BiRefNet V2."
+      },
+      "model": {
+        "name": "Модель",
+        "tooltip": "Выберите вариант модели BiRefNet V2 (DIS5K универсальная, Lite быстрая, COD маскировка, HRSOD высокое разрешение)."
+      },
+      "process_res": {
+        "name": "Разрешение обработки",
+        "tooltip": "Квадратное разрешение инференса (кратно 32). 1024 по умолчанию, выше — для мелких деталей."
+      },
+      "sensitivity": {
+        "name": "Чувствительность",
+        "tooltip": "Настройка силы определения маски (меньшие значения усиливают полупрозрачный передний план)."
+      },
+      "mask_blur": {
+        "name": "Размытие маски",
+        "tooltip": "Радиус гауссова размытия для смягчения краев маски."
+      },
+      "mask_offset": {
+        "name": "Смещение маски",
+        "tooltip": "Расширение (положительное) или сужение (отрицательное) границы маски в пикселях."
+      },
+      "invert_output": {
+        "name": "Инвертировать вывод",
+        "tooltip": "Инвертировать выходную маску."
+      },
+      "refine_foreground": {
+        "name": "Улучшить края переднего плана",
+        "tooltip": "Быстрая оценка цвета переднего плана для удаления цветных ореолов по краям."
+      },
+      "unload_model": {
+        "name": "Выгрузить модель",
+        "tooltip": "Выгрузить модель BiRefNet V2 из VRAM после выполнения."
+      },
+      "background": {
+        "name": "Фон",
+        "tooltip": "Формат вывода: Alpha для прозрачного PNG или Color для наложения на однотонный фон.",
+        "options": {
+          "Alpha": "Прозрачный",
+          "Color": "Цвет"
+        }
+      },
+      "background_color": {
+        "name": "Цвет фона",
+        "tooltip": "HEX-цвет фона при выборе режима «Цвет»."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "ИЗОБРАЖЕНИЕ",
+        "tooltip": "Изображение переднего плана с прозрачностью или однотонным фоном."
+      },
+      "1": {
+        "name": "МАСКА",
+        "tooltip": "Сгенерированная альфа-маска переднего плана."
+      },
+      "2": {
+        "name": "ИЗОБРАЖЕНИЕ_МАСКИ",
+        "tooltip": "RGB-визуализация маски переднего плана."
+      }
+    }
   }
 }

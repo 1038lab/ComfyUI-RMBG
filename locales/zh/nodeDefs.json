@@ -2719,5 +2719,165 @@
         "tooltip": "输出遮罩图像"
       }
     }
+  },
+  "AILab_AlphaAnything": {
+    "display_name": "AlphaAnything 透明图层提取与生成 (RMBG)",
+    "description": "基于 ComfyUI 原生 MODEL、CLIP 与 VAE 的一站式 AlphaAnything 节点，支持图像提取透明图层（i2rgba）与文生透明图（t2rgba）。",
+    "inputs": {
+      "model": {
+        "name": "模型",
+        "tooltip": "通过 Load Diffusion Model 加载的基础模型（FLUX.2 Klein 9B Base/4-step、Qwen-Image-2512 或 Qwen-Image-Edit-2511）。"
+      },
+      "clip": {
+        "name": "CLIP",
+        "tooltip": "匹配的文本编码器（FLUX.2 Klein 选 type=flux2 + qwen_3_8b；Qwen-Image 选 type=qwen_image + qwen_2.5_vl_7b）。"
+      },
+      "vae": {
+        "name": "VAE",
+        "tooltip": "匹配的 VAE（FLUX.2 Klein 用 flux2-vae.safetensors；Qwen-Image 用 qwen_image_vae.safetensors）。"
+      },
+      "adapter": {
+        "name": "适配器",
+        "tooltip": "匹配基础模型和任务的官方 AlphaAnything 适配器（i2rgba 从图像提取透明图层，t2rgba 文生透明图）。"
+      },
+      "prompt": {
+        "name": "提示词",
+        "tooltip": "i2rgba：描述要提取的主体或背景层（自动拼接官方提取前缀）；t2rgba：描述要生成的透明素材。"
+      },
+      "image": {
+        "name": "图像",
+        "tooltip": "图像转 RGBA（i2rgba）输入图像；使用文生透明图（t2rgba）时无需连接。"
+      },
+      "steps": {
+        "name": "步数",
+        "tooltip": "采样步数（FLUX.2 Klein 9B 4-step 设为 4；Base 版或 Qwen-Image 设为 20-50）。"
+      },
+      "cfg": {
+        "name": "CFG",
+        "tooltip": "CFG 引导强度（FLUX.2 Klein 9B 4-step 设为 1.0；Base 版或 Qwen-Image 设为 4.0）。"
+      },
+      "seed": {
+        "name": "随机种子",
+        "tooltip": "采样随机种子。"
+      },
+      "width": {
+        "name": "宽度",
+        "tooltip": "文生透明图（t2rgba）输出宽度；i2rgba 模式会自动保持原图宽高比并忽略此项。"
+      },
+      "height": {
+        "name": "高度",
+        "tooltip": "文生透明图（t2rgba）输出高度；i2rgba 模式会自动保持原图宽高比并忽略此项。"
+      },
+      "strength_model": {
+        "name": "模型强度",
+        "tooltip": "在适配器校准的 LoRA alpha/rank 缩放之上的乘数（1.0 为官方默认强度）。"
+      },
+      "mask_blur": {
+        "name": "蒙版模糊",
+        "tooltip": "用于柔化蒙版边缘的高斯模糊半径。"
+      },
+      "mask_offset": {
+        "name": "蒙版偏移",
+        "tooltip": "按像素扩展（正值）或收缩（负值）蒙版边界。"
+      },
+      "invert_output": {
+        "name": "反转输出",
+        "tooltip": "反转输出的 Alpha 蒙版。"
+      },
+      "background": {
+        "name": "背景模式",
+        "tooltip": "输出格式：Alpha 输出透明 RGBA 图像，Color 则合成到指定背景色上。"
+      },
+      "background_color": {
+        "name": "背景颜色",
+        "tooltip": "当背景模式为 Color 时使用的十六进制颜色。"
+      },
+      "unload_model": {
+        "name": "卸载模型",
+        "tooltip": "执行完成后从显存中释放扩散模型与 Alpha 解码器。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像",
+        "tooltip": "输出 IMAGE 张量"
+      },
+      "1": {
+        "name": "蒙版",
+        "tooltip": "输出 MASK 张量"
+      },
+      "2": {
+        "name": "蒙版图像",
+        "tooltip": "输出 MASK_IMAGE 张量"
+      }
+    }
+  },
+  "AILab_BiRefNetV2": {
+    "display_name": "BiRefNet V2 抠图 (RMBG)",
+    "description": "基于 BiRefNet V2（DIS5K、Lite、COD、HRSOD）的高精度去背景节点，支持 ComfyUI 原生加速。",
+    "inputs": {
+      "image": {
+        "name": "图像",
+        "tooltip": "用于 BiRefNet V2 去背景的输入图像批次。"
+      },
+      "model": {
+        "name": "模型",
+        "tooltip": "选择 BiRefNet V2 模型变体（DIS5K 通用精细、Lite 轻量高速、COD 伪装目标、HRSOD 高清主体）。"
+      },
+      "process_res": {
+        "name": "处理分辨率",
+        "tooltip": "方形推理分辨率（32 的倍数）。常规使用 1024，更高值可保留更精细细节。"
+      },
+      "sensitivity": {
+        "name": "灵敏度",
+        "tooltip": "调整蒙版检测强度（较低值可增强半透明前景保留）。"
+      },
+      "mask_blur": {
+        "name": "蒙版模糊",
+        "tooltip": "用于柔化蒙版边缘的高斯模糊半径。"
+      },
+      "mask_offset": {
+        "name": "蒙版偏移",
+        "tooltip": "按像素扩展（正值）或收缩（负值）蒙版边界。"
+      },
+      "invert_output": {
+        "name": "反转输出",
+        "tooltip": "反转输出蒙版。"
+      },
+      "refine_foreground": {
+        "name": "优化前景边缘",
+        "tooltip": "快速前景颜色估计，去除边缘杂色与溢色。"
+      },
+      "unload_model": {
+        "name": "卸载模型",
+        "tooltip": "执行完成后立即从显存中卸载 BiRefNet V2 模型。"
+      },
+      "background": {
+        "name": "背景类型",
+        "tooltip": "输出格式：Alpha 输出透明背景 PNG，Color 合成到纯色背景。",
+        "options": {
+          "Alpha": "透明",
+          "Color": "纯色"
+        }
+      },
+      "background_color": {
+        "name": "背景颜色",
+        "tooltip": "当背景类型为纯色时使用的十六进制背景色。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像",
+        "tooltip": "带透明通道或纯色背景的前景图像。"
+      },
+      "1": {
+        "name": "蒙版",
+        "tooltip": "生成的前景 Alpha 蒙版。"
+      },
+      "2": {
+        "name": "蒙版图像",
+        "tooltip": "前景蒙版的 RGB 可视化图像。"
+      }
+    }
   }
 }

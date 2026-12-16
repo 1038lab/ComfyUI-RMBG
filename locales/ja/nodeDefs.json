@@ -2718,5 +2718,165 @@
         "tooltip": "出力マスク画像"
       }
     }
+  },
+  "AILab_AlphaAnything": {
+    "display_name": "AlphaAnything (RMBG)",
+    "description": "ComfyUI ネイティブの MODEL / CLIP / VAE で透明レイヤー抽出（i2rgba）と透過画像生成（t2rgba）を行うオールインワン AlphaAnything ノード。",
+    "inputs": {
+      "model": {
+        "name": "モデル",
+        "tooltip": "Load Diffusion Model で読み込んだベースモデル（FLUX.2 Klein 9B Base/4-step、Qwen-Image-2512、Qwen-Image-Edit-2511）。"
+      },
+      "clip": {
+        "name": "CLIP",
+        "tooltip": "対応テキストエンコーダー（FLUX.2 Klein は type=flux2 + qwen_3_8b、Qwen-Image は type=qwen_image + qwen_2.5_vl_7b）。"
+      },
+      "vae": {
+        "name": "VAE",
+        "tooltip": "対応 VAE（FLUX.2 Klein は flux2-vae.safetensors、Qwen-Image は qwen_image_vae.safetensors）。"
+      },
+      "adapter": {
+        "name": "アダプター",
+        "tooltip": "モデルとタスク（i2rgba 抽出 / t2rgba 生成）に対応する公式 AlphaAnything アダプター。"
+      },
+      "prompt": {
+        "name": "プロンプト",
+        "tooltip": "i2rgba：抽出したい対象やレイヤーを記述（公式プレフィックス自動付与）。t2rgba：生成したい透過画像を記述。"
+      },
+      "image": {
+        "name": "画像",
+        "tooltip": "i2rgba 用の入力画像。t2rgba モードでは未接続のままにします。"
+      },
+      "steps": {
+        "name": "ステップ数",
+        "tooltip": "サンプリングステップ数（FLUX.2 Klein 9B 4-step は 4、Base / Qwen-Image は 20-50）。"
+      },
+      "cfg": {
+        "name": "CFG",
+        "tooltip": "CFG スケール（FLUX.2 Klein 9B 4-step は 1.0、Base / Qwen-Image は 4.0）。"
+      },
+      "seed": {
+        "name": "シード",
+        "tooltip": "サンプリング用ランダムシード。"
+      },
+      "width": {
+        "name": "幅",
+        "tooltip": "t2rgba 時の出力幅。i2rgba では入力画像のアスペクト比が維持されます。"
+      },
+      "height": {
+        "name": "高さ",
+        "tooltip": "t2rgba 時の出力高さ。i2rgba では入力画像のアスペクト比が維持されます。"
+      },
+      "strength_model": {
+        "name": "モデル強度",
+        "tooltip": "校正済み LoRA alpha/rank スケーリングに対する倍率（1.0 が公式設定）。"
+      },
+      "mask_blur": {
+        "name": "マスクぼかし",
+        "tooltip": "マスク境界を滑らかにするガウシアンブラー半径。"
+      },
+      "mask_offset": {
+        "name": "マスクオフセット",
+        "tooltip": "マスク境界をピクセル単位で拡張（正）または縮小（負）します。"
+      },
+      "invert_output": {
+        "name": "出力を反転",
+        "tooltip": "出力アルファマスクを反転します。"
+      },
+      "background": {
+        "name": "背景",
+        "tooltip": "出力形式：Alpha（透過 RGBA）または Color（背景色合成）。"
+      },
+      "background_color": {
+        "name": "背景色",
+        "tooltip": "背景モードが Color のときに使用する 16 進カラーコード。"
+      },
+      "unload_model": {
+        "name": "モデルを解放",
+        "tooltip": "実行後に拡散モデルとアルファデコーダーを VRAM から解放します。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "IMAGE",
+        "tooltip": "出力 IMAGE テンソル"
+      },
+      "1": {
+        "name": "MASK",
+        "tooltip": "出力 MASK テンソル"
+      },
+      "2": {
+        "name": "MASK_IMAGE",
+        "tooltip": "出力 MASK_IMAGE テンソル"
+      }
+    }
+  },
+  "AILab_BiRefNetV2": {
+    "display_name": "BiRefNet V2 背景除去 (RMBG)",
+    "description": "BiRefNet V2（DIS5K、Lite、COD、HRSOD）を用いた高精度な背景除去ノード。ComfyUI ネイティブ高速化に対応。",
+    "inputs": {
+      "image": {
+        "name": "画像",
+        "tooltip": "BiRefNet V2 で背景除去を行う入力画像バッチ。"
+      },
+      "model": {
+        "name": "モデル",
+        "tooltip": "BiRefNet V2 モデルを選択（DIS5K 汎用高精度、Lite 軽量高速、COD 迷彩対象、HRSOD 高解像度被写体）。"
+      },
+      "process_res": {
+        "name": "処理解像度",
+        "tooltip": "正方形の推論解像度（32 の倍数）。標準は 1024、細部重視の場合は高めに設定。"
+      },
+      "sensitivity": {
+        "name": "感度",
+        "tooltip": "マスク検出強度を調整（低い値ほど半透明の前景を強調）。"
+      },
+      "mask_blur": {
+        "name": "マスクぼかし",
+        "tooltip": "マスクの境界を滑らかにするガウスぼかし半径。"
+      },
+      "mask_offset": {
+        "name": "マスクオフセット",
+        "tooltip": "マスク境界をピクセル単位で拡張（正）または縮小（負）。"
+      },
+      "invert_output": {
+        "name": "出力を反転",
+        "tooltip": "出力マスクを反転します。"
+      },
+      "refine_foreground": {
+        "name": "前景エッジ補正",
+        "tooltip": "高速な前景カラー推定によりエッジの色滲みを軽減します。"
+      },
+      "unload_model": {
+        "name": "モデルをアンロード",
+        "tooltip": "実行後に BiRefNet V2 モデルを VRAM から解放します。"
+      },
+      "background": {
+        "name": "背景",
+        "tooltip": "出力形式：Alpha は透過 PNG、Color は単色背景に合成。",
+        "options": {
+          "Alpha": "透過",
+          "Color": "単色"
+        }
+      },
+      "background_color": {
+        "name": "背景色",
+        "tooltip": "背景が単色の場合に使用する 16 進数カラーコード。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "画像",
+        "tooltip": "透過または単色背景の前景画像。"
+      },
+      "1": {
+        "name": "マスク",
+        "tooltip": "生成された前景アルファマスク。"
+      },
+      "2": {
+        "name": "マスク画像",
+        "tooltip": "前景マスクの RGB 可視化画像。"
+      }
+    }
   }
 }

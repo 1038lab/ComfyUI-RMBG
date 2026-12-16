@@ -2721,5 +2721,165 @@
         "tooltip": "Output MASK_IMAGE tensor"
       }
     }
+  },
+  "AILab_AlphaAnything": {
+    "display_name": "AlphaAnything (RMBG)",
+    "description": "All-in-one AlphaAnything RGBA layer extraction (i2rgba) and transparent asset generation (t2rgba) using native ComfyUI MODEL, CLIP, and VAE loaders.",
+    "inputs": {
+      "model": {
+        "name": "Model",
+        "tooltip": "Base diffusion model from Load Diffusion Model (FLUX.2 Klein 9B Base/4-step, Qwen-Image-2512, or Qwen-Image-Edit-2511)."
+      },
+      "clip": {
+        "name": "Clip",
+        "tooltip": "Matching text encoder from Load CLIP (type='flux2' with qwen_3_8b for FLUX.2 Klein, or type='qwen_image' with qwen_2.5_vl_7b for Qwen-Image)."
+      },
+      "vae": {
+        "name": "Vae",
+        "tooltip": "Matching VAE from Load VAE (flux2-vae.safetensors for FLUX.2 Klein, or qwen_image_vae.safetensors for Qwen-Image)."
+      },
+      "adapter": {
+        "name": "Adapter",
+        "tooltip": "Official AlphaAnything adapter matching your base model and task (i2rgba extracts transparent layers from image; t2rgba generates RGBA from prompt)."
+      },
+      "prompt": {
+        "name": "Prompt",
+        "tooltip": "For i2rgba: describe the subject or layer to extract (official extraction prefix is added automatically). For t2rgba: describe the transparent asset to generate."
+      },
+      "image": {
+        "name": "Image",
+        "tooltip": "Input image for Image-to-RGBA (i2rgba) extraction. Leave disconnected for Text-to-RGBA (t2rgba)."
+      },
+      "steps": {
+        "name": "Steps",
+        "tooltip": "Sampling steps (use 4 for FLUX.2 Klein 9B 4-step; 20-50 for FLUX.2 Klein Base 9B or Qwen-Image)."
+      },
+      "cfg": {
+        "name": "Cfg",
+        "tooltip": "CFG guidance scale (use 1.0 for FLUX.2 Klein 9B 4-step; 4.0 for FLUX.2 Klein Base 9B or Qwen-Image)."
+      },
+      "seed": {
+        "name": "Seed",
+        "tooltip": "Random seed for sampling."
+      },
+      "width": {
+        "name": "Width",
+        "tooltip": "Output width for Text-to-RGBA (t2rgba). Ignored in i2rgba mode, which preserves input image aspect ratio."
+      },
+      "height": {
+        "name": "Height",
+        "tooltip": "Output height for Text-to-RGBA (t2rgba). Ignored in i2rgba mode, which preserves input image aspect ratio."
+      },
+      "strength_model": {
+        "name": "Strength Model",
+        "tooltip": "Multiplier on top of the adapter's calibrated LoRA alpha/rank scaling (1.0 matches official inference)."
+      },
+      "mask_blur": {
+        "name": "Mask Blur",
+        "tooltip": "Gaussian blur radius for softening mask edges."
+      },
+      "mask_offset": {
+        "name": "Mask Offset",
+        "tooltip": "Expand (positive) or shrink (negative) the mask boundary in pixels."
+      },
+      "invert_output": {
+        "name": "Invert Output",
+        "tooltip": "Invert the output alpha mask."
+      },
+      "background": {
+        "name": "Background",
+        "tooltip": "Output format: Alpha for transparent RGBA image, or Color to composite against background_color."
+      },
+      "background_color": {
+        "name": "Background Color",
+        "tooltip": "Hex background color used when background mode is set to Color."
+      },
+      "unload_model": {
+        "name": "Unload Model",
+        "tooltip": "Unload the diffusion model and alpha decoder from VRAM after execution."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "IMAGE",
+        "tooltip": "Output IMAGE tensor"
+      },
+      "1": {
+        "name": "MASK",
+        "tooltip": "Output MASK tensor"
+      },
+      "2": {
+        "name": "MASK_IMAGE",
+        "tooltip": "Output MASK_IMAGE tensor"
+      }
+    }
+  },
+  "AILab_BiRefNetV2": {
+    "display_name": "BiRefNet V2 (RMBG)",
+    "description": "High-precision background removal using BiRefNet V2 (DIS5K, Lite, COD, HRSOD) with native ComfyUI acceleration.",
+    "inputs": {
+      "image": {
+        "name": "Image",
+        "tooltip": "Input image batch for BiRefNet V2 background removal."
+      },
+      "model": {
+        "name": "Model",
+        "tooltip": "Select the BiRefNet V2 model variant (DIS5K general, Lite fast, COD camouflaged, HRSOD high-res subject)."
+      },
+      "process_res": {
+        "name": "Process Res",
+        "tooltip": "Square processing resolution (multiple of 32). 1024 for standard use, higher for fine details."
+      },
+      "sensitivity": {
+        "name": "Sensitivity",
+        "tooltip": "Adjust matte detection strength (lower values boost semi-transparent foreground)."
+      },
+      "mask_blur": {
+        "name": "Mask Blur",
+        "tooltip": "Gaussian blur radius for softening mask edges."
+      },
+      "mask_offset": {
+        "name": "Mask Offset",
+        "tooltip": "Expand (positive) or shrink (negative) the mask boundary in pixels."
+      },
+      "invert_output": {
+        "name": "Invert Output",
+        "tooltip": "Invert the output mask."
+      },
+      "refine_foreground": {
+        "name": "Refine Foreground",
+        "tooltip": "Fast foreground color estimation to remove edge color fringes."
+      },
+      "unload_model": {
+        "name": "Unload Model",
+        "tooltip": "Unload the BiRefNet V2 model from VRAM after execution."
+      },
+      "background": {
+        "name": "Background",
+        "tooltip": "Output format: Alpha for transparent PNG, or Color to composite against background.",
+        "options": {
+          "Alpha": "Alpha",
+          "Color": "Color"
+        }
+      },
+      "background_color": {
+        "name": "Background Color",
+        "tooltip": "Hex background color used when background mode is set to Color."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "IMAGE",
+        "tooltip": "Foreground image with alpha transparency or solid color background."
+      },
+      "1": {
+        "name": "MASK",
+        "tooltip": "Generated foreground alpha mask."
+      },
+      "2": {
+        "name": "MASK_IMAGE",
+        "tooltip": "RGB visualization of the foreground mask."
+      }
+    }
   }
 }

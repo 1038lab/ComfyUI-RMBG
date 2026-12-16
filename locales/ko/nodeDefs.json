@@ -2718,5 +2718,165 @@
         "tooltip": "출력 마스크 이미지"
       }
     }
+  },
+  "AILab_AlphaAnything": {
+    "display_name": "AlphaAnything (RMBG)",
+    "description": "ComfyUI 기본 MODEL, CLIP, VAE로 투명 레이어 추출(i2rgba)과 투명 이미지 생성(t2rgba)을 수행하는 올인원 AlphaAnything 노드.",
+    "inputs": {
+      "model": {
+        "name": "모델",
+        "tooltip": "Load Diffusion Model에서 불러온 기본 모델(FLUX.2 Klein 9B Base/4-step, Qwen-Image-2512, Qwen-Image-Edit-2511)."
+      },
+      "clip": {
+        "name": "CLIP",
+        "tooltip": "호환 텍스트 인코더(FLUX.2 Klein은 type=flux2 + qwen_3_8b, Qwen-Image는 type=qwen_image + qwen_2.5_vl_7b)."
+      },
+      "vae": {
+        "name": "VAE",
+        "tooltip": "호환 VAE(FLUX.2 Klein은 flux2-vae.safetensors, Qwen-Image는 qwen_image_vae.safetensors)."
+      },
+      "adapter": {
+        "name": "어댑터",
+        "tooltip": "모델과 작업(i2rgba 추출 / t2rgba 생성)에 맞는 공식 AlphaAnything 어댑터."
+      },
+      "prompt": {
+        "name": "프롬프트",
+        "tooltip": "i2rgba: 추출할 대상이나 레이어 설명(공식 접두사 자동 추가). t2rgba: 생성할 투명 에셋 설명."
+      },
+      "image": {
+        "name": "이미지",
+        "tooltip": "i2rgba 추출용 입력 이미지. t2rgba 모드에서는 연결하지 마세요."
+      },
+      "steps": {
+        "name": "스텝 수",
+        "tooltip": "샘플링 스텝(FLUX.2 Klein 9B 4-step은 4, Base / Qwen-Image는 20-50)."
+      },
+      "cfg": {
+        "name": "CFG",
+        "tooltip": "CFG 가이던스 스케일(FLUX.2 Klein 9B 4-step은 1.0, Base / Qwen-Image는 4.0)."
+      },
+      "seed": {
+        "name": "시드",
+        "tooltip": "샘플링 랜덤 시드."
+      },
+      "width": {
+        "name": "너비",
+        "tooltip": "t2rgba 출력 너비. i2rgba 모드에서는 입력 비율이 유지됩니다."
+      },
+      "height": {
+        "name": "높이",
+        "tooltip": "t2rgba 출력 높이. i2rgba 모드에서는 입력 비율이 유지됩니다."
+      },
+      "strength_model": {
+        "name": "모델 강도",
+        "tooltip": "보정된 LoRA alpha/rank 스케일에 대한 배율(1.0이 공식 기본값)."
+      },
+      "mask_blur": {
+        "name": "마스크 블러",
+        "tooltip": "마스크 경계를 부드럽게 하는 가우시안 블러 반경."
+      },
+      "mask_offset": {
+        "name": "마스크 오프셋",
+        "tooltip": "마스크 경계를 픽셀 단위로 확장(양수) 또는 축소(음수)합니다."
+      },
+      "invert_output": {
+        "name": "출력 반전",
+        "tooltip": "출력 알파 마스크를 반전합니다."
+      },
+      "background": {
+        "name": "배경",
+        "tooltip": "출력 형식: Alpha(투명 RGBA) 또는 Color(배경색 합성)."
+      },
+      "background_color": {
+        "name": "배경 색상",
+        "tooltip": "배경 모드가 Color일 때 사용할 16진수 색상 코드."
+      },
+      "unload_model": {
+        "name": "모델 언로드",
+        "tooltip": "실행 후 VRAM에서 확산 모델과 알파 디코더를 해제합니다."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "IMAGE",
+        "tooltip": "출력 IMAGE 텐서"
+      },
+      "1": {
+        "name": "MASK",
+        "tooltip": "출력 MASK 텐서"
+      },
+      "2": {
+        "name": "MASK_IMAGE",
+        "tooltip": "출력 MASK_IMAGE 텐서"
+      }
+    }
+  },
+  "AILab_BiRefNetV2": {
+    "display_name": "BiRefNet V2 배경 제거 (RMBG)",
+    "description": "BiRefNet V2(DIS5K, Lite, COD, HRSOD) 기반 고정밀 배경 제거 노드로 ComfyUI 네이티브 가속을 지원합니다.",
+    "inputs": {
+      "image": {
+        "name": "이미지",
+        "tooltip": "BiRefNet V2 배경 제거를 수행할 입력 이미지 배치입니다."
+      },
+      "model": {
+        "name": "모델",
+        "tooltip": "BiRefNet V2 모델 변형을 선택합니다(DIS5K 범용 정밀, Lite 경량 고속, COD 위장 객체, HRSOD 고해상도 피사체)."
+      },
+      "process_res": {
+        "name": "처리 해상도",
+        "tooltip": "정사각형 추론 해상도(32의 배수). 표준 1024, 세밀한 디테일은 더 높은 값을 사용합니다."
+      },
+      "sensitivity": {
+        "name": "민감도",
+        "tooltip": "마스크 감지 강도를 조정합니다(낮은 값일수록 반투명 전경을 강조)."
+      },
+      "mask_blur": {
+        "name": "마스크 블러",
+        "tooltip": "마스크 경계를 부드럽게 만드는 가우시안 블러 반경입니다."
+      },
+      "mask_offset": {
+        "name": "마스크 오프셋",
+        "tooltip": "마스크 경계를 픽셀 단위로 확장(양수)하거나 축소(음수)합니다."
+      },
+      "invert_output": {
+        "name": "출력 반전",
+        "tooltip": "출력 마스크를 반전합니다."
+      },
+      "refine_foreground": {
+        "name": "전경 경계 보정",
+        "tooltip": "빠른 전경 색상 추정으로 가장자리 색 번짐을 제거합니다."
+      },
+      "unload_model": {
+        "name": "모델 언로드",
+        "tooltip": "실행 후 VRAM에서 BiRefNet V2 모델을 즉시 해제합니다."
+      },
+      "background": {
+        "name": "배경",
+        "tooltip": "출력 형식: 투명 PNG는 Alpha, 단색 배경 합성은 Color를 선택합니다.",
+        "options": {
+          "Alpha": "투명",
+          "Color": "단색"
+        }
+      },
+      "background_color": {
+        "name": "배경 색상",
+        "tooltip": "배경 모드가 Color일 때 사용할 16진수 색상 코드입니다."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "이미지",
+        "tooltip": "알파 투명도 또는 단색 배경이 적용된 전경 이미지입니다."
+      },
+      "1": {
+        "name": "마스크",
+        "tooltip": "생성된 전경 알파 마스크입니다."
+      },
+      "2": {
+        "name": "마스크 이미지",
+        "tooltip": "전경 마스크의 RGB 시각화 이미지입니다."
+      }
+    }
   }
 }
