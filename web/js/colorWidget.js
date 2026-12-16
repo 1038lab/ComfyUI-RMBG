@@ -409,15 +409,17 @@ const AILabColorWidget = {
                 return;
             }
 
-            const actualWidth = node.size[0];
-            const drawHeight = 22;
+            const actualWidth = widgetWidth || node.size[0];
+            const padY = height > 24 ? 2 : 0;
+            const drawHeight = (height || 20) - padY * 2;
             const margin = 15;
-            const radius = 10;
+            const radius = 8;
 
+            ctx.save();
             ctx.fillStyle = this.value;
             ctx.beginPath();
             const x = margin;
-            const y = widgetY + (height - drawHeight) / 2;
+            const y = widgetY + padY;
             const w = actualWidth - margin * 2;
             const h = drawHeight;
             ctx.moveTo(x + radius, y);
@@ -432,16 +434,18 @@ const AILabColorWidget = {
             ctx.closePath();
             ctx.fill();
 
-            ctx.strokeStyle = '#555';
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
             ctx.lineWidth = 1;
             ctx.stroke();
 
             ctx.fillStyle = getContrastTextColor(this.value);
             ctx.font = '12px sans-serif';
             ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
 
             const text = `${this.name} (${this.value})`;
-            ctx.fillText(text, actualWidth * 0.5, y + drawHeight * 0.65);
+            ctx.fillText(text, x + w * 0.5, y + h * 0.5);
+            ctx.restore();
         };
 
         widget.mouse = function (e, pos, node) {

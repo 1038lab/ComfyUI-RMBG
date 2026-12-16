@@ -157,6 +157,12 @@ function drawStatusBar(ctx, rect, fill, color = "rgba(255,200,0,0.95)") {
   ctx.fillRect(rect.x, barY, Math.max(0, Math.min(1, fill)) * rect.w, barH);
 }
 
+function drawAlphaBackdrop(ctx, rect) {
+  if (!rect || rect.w <= 0 || rect.h <= 0) return;
+  ctx.fillStyle = "#1a1a1a";
+  ctx.fillRect(rect.x, rect.y, rect.w, rect.h);
+}
+
 // ════════════════════════════════════════════════════════════════════
 //  Paint core — draws the interactive image area
 // ════════════════════════════════════════════════════════════════════
@@ -224,6 +230,7 @@ function paintCompare(ctx, node, W, H, imgTop) {
       ctx.beginPath();
       ctx.rect(0, imgTop, halfW, imgH);
       ctx.clip();
+      drawAlphaBackdrop(ctx, r1);
       ctx.drawImage(img1, r1.x, r1.y, r1.w, r1.h);
       ctx.restore();
     }
@@ -233,6 +240,7 @@ function paintCompare(ctx, node, W, H, imgTop) {
       ctx.beginPath();
       ctx.rect(halfW, imgTop, W - halfW, imgH);
       ctx.clip();
+      drawAlphaBackdrop(ctx, r2);
       ctx.drawImage(img2, r2.x, r2.y, r2.w, r2.h);
       ctx.restore();
     }
@@ -257,6 +265,7 @@ function paintCompare(ctx, node, W, H, imgTop) {
       ctx.beginPath();
       ctx.rect(sx, imgTop, W - sx, imgH);
       ctx.clip();
+      drawAlphaBackdrop(ctx, r2);
       ctx.drawImage(img2, r2.x, r2.y, r2.w, r2.h);
       ctx.restore();
     }
@@ -266,6 +275,7 @@ function paintCompare(ctx, node, W, H, imgTop) {
       ctx.beginPath();
       ctx.rect(0, imgTop, sx, imgH);
       ctx.clip();
+      drawAlphaBackdrop(ctx, r1);
       ctx.drawImage(img1, r1.x, r1.y, r1.w, r1.h);
       ctx.restore();
     }
@@ -290,6 +300,7 @@ function paintCompare(ctx, node, W, H, imgTop) {
       ctx.beginPath();
       ctx.rect(0, sy, W, imgTop + imgH - sy);
       ctx.clip();
+      drawAlphaBackdrop(ctx, r2);
       ctx.drawImage(img2, r2.x, r2.y, r2.w, r2.h);
       ctx.restore();
     }
@@ -299,6 +310,7 @@ function paintCompare(ctx, node, W, H, imgTop) {
       ctx.beginPath();
       ctx.rect(0, imgTop, W, sy - imgTop);
       ctx.clip();
+      drawAlphaBackdrop(ctx, r1);
       ctx.drawImage(img1, r1.x, r1.y, r1.w, r1.h);
       ctx.restore();
     }
@@ -343,11 +355,14 @@ function paintCompare(ctx, node, W, H, imgTop) {
         const d2 = tctx.getImageData(0, 0, cw, ch);
         const out = tctx.createImageData(cw, ch);
         for (let i = 0; i < d1.data.length; i += 4) {
-          const dr = Math.abs(d1.data[i] - d2.data[i]);
-          const dg = Math.abs(d1.data[i + 1] - d2.data[i + 1]);
-          const db = Math.abs(d1.data[i + 2] - d2.data[i + 2]);
-          const avg = (dr + dg + db) / 3;
-          if (avg > threshold) {
+          const a1 = d1.data[i + 3] / 255;
+          const a2 = d2.data[i + 3] / 255;
+          const dr = Math.abs(d1.data[i] * a1 - d2.data[i] * a2);
+          const dg = Math.abs(d1.data[i + 1] * a1 - d2.data[i + 1] * a2);
+          const db = Math.abs(d1.data[i + 2] * a1 - d2.data[i + 2] * a2);
+          const da = Math.abs(d1.data[i + 3] - d2.data[i + 3]);
+          const diff = Math.max((dr + dg + db) / 3, da);
+          if (diff > threshold) {
             out.data[i] = 255;
             out.data[i + 1] = 0;
             out.data[i + 2] = 0;

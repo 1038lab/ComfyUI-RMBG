@@ -22,6 +22,11 @@ const NODE_CONFIG = {
         "image_path_or_URL",
         "image",
         "upload"
+    ],
+    "AILab_BiRefNetV2": [
+        "model",
+        "background",
+        "background_color"
     ]
 };
 const TARGET_NODES = Object.keys(NODE_CONFIG);
@@ -35,11 +40,10 @@ function isPreviewWidget(w) {
 }
 
 function hideWidget(w) {
-    if (!w) return;
-    if (!w._origType) {
-        w._origType = w.type;
-        w._origComputeSize = w.computeSize;
-    }
+    if (!w || w._advHidden) return;
+    w._advHidden = true;
+    w._origType = w.type;
+    w._origComputeSize = w.computeSize;
     w.type = "hidden";
     w.hidden = true;
     w.options = w.options || {};
@@ -50,8 +54,11 @@ function hideWidget(w) {
 }
 
 function showWidget(w) {
-    if (!w) return;
-    w.type = w._origType || "text";
+    if (!w || !w._advHidden) return;
+    w._advHidden = false;
+    if (w._origType !== undefined) {
+        w.type = w._origType;
+    }
     w.hidden = false;
     if (w.options) w.options.hidden = false;
     if (w._origComputeSize) {
@@ -184,7 +191,7 @@ function setupNode(node) {
     });
     btn._isAdvBtn = true;
     btn.serialize = false;
-    btn.computeSize = () => [0, 26];
+    btn.computeSize = () => [0, 22];
 
     Object.defineProperty(btn, "width", {
         get() { return undefined; },
@@ -193,9 +200,11 @@ function setupNode(node) {
 
     btn.draw = function (ctx, n, widgetWidth, y, widgetHeight) {
         const margin = 15;
+        const padY = widgetHeight > 24 ? 2 : 0;
         const x = margin;
+        const drawY = y + padY;
         const w = widgetWidth - margin * 2;
-        const h = widgetHeight || 24;
+        const h = (widgetHeight || 20) - padY * 2;
         const radius = 8;
 
         const isClicked = !!this.clicked;
@@ -204,13 +213,13 @@ function setupNode(node) {
         ctx.save();
         ctx.beginPath();
         if (ctx.roundRect) {
-            ctx.roundRect(x, y, w, h, radius);
+            ctx.roundRect(x, drawY, w, h, radius);
         } else {
-            ctx.moveTo(x + radius, y);
-            ctx.arcTo(x + w, y, x + w, y + h, radius);
-            ctx.arcTo(x + w, y + h, x, y + h, radius);
-            ctx.arcTo(x, y + h, x, y, radius);
-            ctx.arcTo(x, y, x + w, y, radius);
+            ctx.moveTo(x + radius, drawY);
+            ctx.arcTo(x + w, drawY, x + w, drawY + h, radius);
+            ctx.arcTo(x + w, drawY + h, x, drawY + h, radius);
+            ctx.arcTo(x, drawY + h, x, drawY, radius);
+            ctx.arcTo(x, drawY, x + w, drawY, radius);
         }
         ctx.closePath();
 
@@ -225,7 +234,7 @@ function setupNode(node) {
         ctx.font = "12px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("Advanced", x + w / 2, y + h / 2);
+        ctx.fillText("Advanced", x + w / 2, drawY + h / 2);
 
         ctx.restore();
 

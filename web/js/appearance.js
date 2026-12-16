@@ -19,6 +19,7 @@ const NODE_COLORS = {
     "FashionSegmentAccessories": "segment",
     "FashionSegmentClothing": "segment",
     "BiRefNetRMBG": "segment",
+    "AILab_BiRefNetV2": "segment",
     "SAM2Segment": "segment",
     "SAM2SegmentDiscovery": "segment",
     "SAM2SegmentDiscoveryAdv": "segment",
@@ -29,6 +30,7 @@ const NODE_COLORS = {
     "AILab_FeyNoBg": "segment",
     "AILab_MultiMatte": "segment",
     "AILab_FinegrainBoxSegment": "segment",
+    "AILab_AlphaAnything": "segment",
 
     // Utility nodes
     "AILab_LoadImage": "utility",
