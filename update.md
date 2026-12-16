@@ -1,5 +1,16 @@
 # ComfyUI-RMBG Update Log
 
+## V3.6.0 (2026/12/16)
+### New Nodes
+- **BiRefNet V2 (`AILab_BiRefNetV2`)** ([README Details](README.md#birefnet-v2) | [Workflow](example_workflows/BiRefNet_V2.json)):
+  - **4 Specialized Cutout Models**: Auto-downloads `BiRefNet-v2-DIS5K` (general fine detail), `BiRefNet-v2-Lite-DIS5K` (~2x faster lightweight), `BiRefNet-v2-COD` (camouflaged objects), and `BiRefNet-v2-HRSOD` (high-resolution main subject) from [1038lab/BiRefNet-v2](https://huggingface.co/1038lab/BiRefNet-v2) into `ComfyUI/models/RMBG/BiRefNet-v2/`, and automatically reuses existing files in `ComfyUI/models/background_removal/`.
+  - **Clean Edges & Full RMBG Controls**: Supports flexible resolution (`process_res`), `sensitivity`, `mask_blur`, `mask_offset`, `refine_foreground`, `Alpha`/`Color` backgrounds, and `unload_model` for instant VRAM recovery.
+  - **Localization Sync**: Synchronized 7-language UI translations (`en`, `zh`, `zh-TW`, `ja`, `ko`, `fr`, `ru`) across all 51 nodes.
+
+### Fixes & Improvements
+- **RGBA Alpha Support in Image Compare Nodes**: Fixed `Image Compare (RMBG)` (`AILab_ImageCompareView` and `AILab_ImageCompare`) stripping or ignoring alpha channels, so comparing original photos against transparent background-removed (`Alpha`) cutouts now displays the removed background cleanly.
+
+
 ## V3.5.1 (2026/12/07)
 ### Fixes & Improvements
 - **BEN3 Model Loading Fix (`RMBG`)**: Fixed an issue where the `BEN3` model could fail to load on first use.

@@ -14,14 +14,23 @@
 
 </div>
 
-A sophisticated ComfyUI custom node engineered for advanced image background removal and precise segmentation of objects, faces, clothing, and fashion elements. This tool leverages a diverse array of models, including AlphaAnything, RMBG-3.0, RMBG-2.0, VRMBG-3.0, MultiMatte, FeyNoBg, Finegrain Box Segmenter, INSPYRENET, BEN, BEN2, BEN3, BiRefNet, Lucida, SDMatte, SAM, SAM2, SAM3, Florence-2, YOLOv8/YOLO11, Big-Lama, and GroundingDINO, while also incorporating real-time background replacement, instant VRAM unloading, and enhanced edge detection for improved accuracy.
+A sophisticated ComfyUI custom node engineered for advanced image background removal and precise segmentation of objects, faces, clothing, and fashion elements. This tool leverages a diverse array of models, including AlphaAnything, RMBG-3.0, RMBG-2.0, VRMBG-3.0, MultiMatte, FeyNoBg, Finegrain Box Segmenter, INSPYRENET, BEN, BEN2, BEN3, BiRefNet, BiRefNet V2, Lucida, SDMatte, SAM, SAM2, SAM3, Florence-2, YOLOv8/YOLO11, Big-Lama, and GroundingDINO, while also incorporating real-time background replacement, instant VRAM unloading, and enhanced edge detection for improved accuracy.
 
 ## News & Updates
+- **2026/12/16**: Update ComfyUI-RMBG to **v3.6.0** ( [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v360-20261216) )
+
+![BiRefNet V2](example_workflows/BiRefNet_V2.png)
+  - Added `BiRefNet V2 (RMBG)` ([README Details](#birefnet-v2) | [Workflow](example_workflows/BiRefNet_V2.json)) — all-in-one BiRefNet V2 node built on ComfyUI's native acceleration with 4 specialized checkpoints (`DIS5K`, `Lite-DIS5K`, `HRSOD`, `COD`), auto-download (and automatic reuse of `ComfyUI/models/background_removal/`), `refine_foreground`, collapsible `Advanced` controls, and instant `unload_model`.
+  - Fixed RGBA alpha handling in `Image Compare (RMBG)` nodes so original photos and transparent `Alpha` cutouts compare cleanly.
+  - Synchronized 7-language UI translations across all 51 nodes.
+
 - **2026/12/07**: Update ComfyUI-RMBG to **v3.5.0** ( [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v350-20261207) )
+
 ![AlphaAnything](https://github.com/user-attachments/assets/3ee86562-0d9d-4e36-bc62-d2f414944cf5)
   - Added `AlphaAnything (RMBG)` ([README Details](#alphaanything) | [FLUX.2 Workflow](example_workflows/AlphaAnything_FLUX2_Klein_I2RGBA.json) | [Qwen-Edit Workflow](example_workflows/AlphaAnything_Qwen_Edit_I2RGBA.json)) — extract translucent foregrounds (glass, hair, fur, smoke) or clean background layers from photos (`i2rgba`), or generate transparent PNG assets directly from text (`t2rgba`), with 4 model options across FLUX.2 Klein 9B (fast 4-step) and Qwen-Image (Apache-2.0 commercial-friendly).
   - Synchronized 7-language UI translations across all 50 nodes.
-  - **BEN3 Model Support (`RMBG`)**: Added `BEN3` ([1038lab/BEN3](https://huggingface.co/1038lab/BEN3) )
+  - **BEN3 Model Support (`RMBG`)**: Added `BEN3` ([1038lab/BEN3](https://huggingface.co/1038lab/BEN3))
+
 ![BEN3](https://github.com/user-attachments/assets/56bad1de-3373-43b7-9482-e1c6df7a8c77)
 
 
@@ -222,8 +231,8 @@ https://github.com/user-attachments/assets/7faa00d3-bbe2-42b8-95ed-2c830a1ff04f
 ![comfyui-rmbg version compare](https://github.com/user-attachments/assets/2d23cf42-ca74-49e5-a8bf-9de377bd71aa)
 
 ## Features
-- Background Removal (RMBG & RMBG-3.0 Nodes)
-  - Multiple models: RMBG-3.0 (FP8 / NVFP4 / BF16 via ComfyUI native `Fibo 2.0`), RMBG-2.0, INSPYRENET, BEN, BEN2, BEN3
+- Background Removal (RMBG, BiRefNet V2 & RMBG-3.0 Nodes)
+  - Multiple models: BiRefNet V2 (`DIS5K` / `Lite-DIS5K` / `HRSOD` / `COD`), RMBG-3.0 (FP8 / NVFP4 / BF16 via ComfyUI native `Fibo 2.0`), RMBG-2.0, INSPYRENET, BEN, BEN2, BEN3
   - Various background options (`Alpha` / `Color`), `refine_foreground`, and selective `unload_model`
   - Batch processing support
 
@@ -310,6 +319,7 @@ install requirment.txt in the ComfyUI-RMBG folder
 - Manually download the Clothes Segment model by visiting the [link](https://huggingface.co/1038lab/segformer_clothes), then download the files and place them in the `/ComfyUI/models/RMBG/segformer_clothes` folder.
 - Manually download the Fashion Segment model by visiting the [link](https://huggingface.co/1038lab/segformer_fashion), then download the files and place them in the `/ComfyUI/models/RMBG/segformer_fashion` folder.
 - Manually download BiRefNet models by visiting the [link](https://huggingface.co/1038lab/BiRefNet), then download the files and place them in the `/ComfyUI/models/RMBG/BiRefNet` folder.
+- Manually download BiRefNet V2 models by visiting [1038lab/BiRefNet-v2](https://huggingface.co/1038lab/BiRefNet-v2) (`birefnet_v2_dis5k.safetensors`, `birefnet_v2_lite_dis5k.safetensors`, `birefnet_v2_cod.safetensors`, `birefnet_v2_hrsod.safetensors`) into `/ComfyUI/models/RMBG/BiRefNet-v2/` (or let the node auto-download on first run; also reuses existing weights in `/ComfyUI/models/background_removal/`).
 - Manually download SDMatte safetensors models by visiting the [link](https://huggingface.co/1038lab/SDMatte), then download the files and place them in the `/ComfyUI/models/RMBG/SDMatte` folder.
 
 ## Usage  
@@ -397,6 +407,19 @@ Connect `Load Diffusion Model`, `Load CLIP`, and `Load VAE` directly to **`Alpha
 | **VAE** | `Load VAE` | [qwen_image_vae.safetensors](https://huggingface.co/Comfy-Org/Qwen-Image/resolve/main/split_files/vae/qwen_image_vae.safetensors) | `ComfyUI/models/vae/` |
 
 > Recommended sampling settings for Qwen-Image / Qwen-Image-Edit: `steps = 20–50`, `cfg = 4.0` (or pair with a `Qwen-Image-Edit-2511-Lightning-4steps` LoRA for `steps = 4, cfg = 1.0`). Adapters auto-download from [WLuLi/AlphaAnything](https://huggingface.co/WLuLi/AlphaAnything).
+
+## BiRefNet V2
+![BiRefNet V2](example_workflows/BiRefNet_V2.png)
+
+BiRefNet V2 (`BiRefNet V2 (RMBG)`) delivers next-generation background removal with cleaner fine-detail preservation and faster inference using ComfyUI's native acceleration ([1038lab/BiRefNet-v2](https://huggingface.co/1038lab/BiRefNet-v2) | [Workflow](example_workflows/BiRefNet_V2.json)):
+- **4 Specialized Variants** (auto-downloaded on first use to `ComfyUI/models/RMBG/BiRefNet-v2/`, or reused from `ComfyUI/models/background_removal/`):
+  | Model | Size | Best For |
+  | :--- | :--- | :--- |
+  | `BiRefNet-v2-DIS5K` | 596 MB | General background removal that keeps fine details like hair, wires, and thin structures |
+  | `BiRefNet-v2-Lite-DIS5K` | 68 MB | Lightweight version (~2x faster) for batch processing and lower VRAM |
+  | `BiRefNet-v2-COD` | 596 MB | Camouflaged objects that blend closely into their surroundings |
+  | `BiRefNet-v2-HRSOD` | 596 MB | Cutting out the main subject from high-resolution photos |
+- **Full RMBG Post-Processing**: Supports configurable `process_res` (256–4096, step 32), `sensitivity`, `mask_blur`, `mask_offset`, `invert_output`, `refine_foreground`, `unload_model`, and `Alpha` / `Color` background compositing.
 
 ## RMBG-3.0
 ![RMBG_V3](example_workflows/RMBG_V3.jpg)
