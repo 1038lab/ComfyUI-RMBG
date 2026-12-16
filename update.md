@@ -6,6 +6,7 @@
   - **4 Specialized Cutout Models**: Auto-downloads `BiRefNet-v2-DIS5K` (general fine detail), `BiRefNet-v2-Lite-DIS5K` (~2x faster lightweight), `BiRefNet-v2-COD` (camouflaged objects), and `BiRefNet-v2-HRSOD` (high-resolution main subject) from [1038lab/BiRefNet-v2](https://huggingface.co/1038lab/BiRefNet-v2) into `ComfyUI/models/RMBG/BiRefNet-v2/`, and automatically reuses existing files in `ComfyUI/models/background_removal/`.
   - **Clean Edges & Full RMBG Controls**: Supports flexible resolution (`process_res`), `sensitivity`, `mask_blur`, `mask_offset`, `refine_foreground`, `Alpha`/`Color` backgrounds, and `unload_model` for instant VRAM recovery.
   - **Localization Sync**: Synchronized 7-language UI translations (`en`, `zh`, `zh-TW`, `ja`, `ko`, `fr`, `ru`) across all 51 nodes.
+<img width="1531" height="1660" alt="1" src="https://github.com/user-attachments/assets/d12befe1-fda0-4ee8-823b-643cbf653452" />
 
 ### Fixes & Improvements
 - **RGBA Alpha Support in Image Compare Nodes**: Fixed `Image Compare (RMBG)` (`AILab_ImageCompareView` and `AILab_ImageCompare`) stripping or ignoring alpha channels, so comparing original photos against transparent background-removed (`Alpha`) cutouts now displays the removed background cleanly.
