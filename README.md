@@ -19,24 +19,22 @@ A sophisticated ComfyUI custom node engineered for advanced image background rem
 ## News & Updates
 - **2026/12/16**: Update ComfyUI-RMBG to **v3.6.0** ( [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v360-20261216) )
 
-![BiRefNet V2](example_workflows/BiRefNet_V2.png)
+  ![BiRefNet V2](example_workflows/BiRefNet_V2.png)
   - Added `BiRefNet V2 (RMBG)` ([README Details](#birefnet-v2) | [Workflow](example_workflows/BiRefNet_V2.json)) with 4 specialized checkpoints (`DIS5K`, `Lite-DIS5K`, `HRSOD`, `COD`) and native ComfyUI acceleration.
   - Fixed RGBA transparent comparison in `Image Compare (RMBG)` nodes (see [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v360-20261216) for full details).
 
 - **2026/12/07**: Update ComfyUI-RMBG to **v3.5.0** ( [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v350-20261207) )
 
-![AlphaAnything](https://github.com/user-attachments/assets/3ee86562-0d9d-4e36-bc62-d2f414944cf5)
+  ![AlphaAnything](https://github.com/user-attachments/assets/3ee86562-0d9d-4e36-bc62-d2f414944cf5)
   - Added `AlphaAnything (RMBG)` ([README Details](#alphaanything) | [FLUX.2 Workflow](example_workflows/AlphaAnything_FLUX2_Klein_I2RGBA.json) | [Qwen-Edit Workflow](example_workflows/AlphaAnything_Qwen_Edit_I2RGBA.json)) — extract translucent foregrounds (glass, hair, fur, smoke) or clean background layers from photos (`i2rgba`), or generate transparent PNG assets directly from text (`t2rgba`), with 4 model options across FLUX.2 Klein 9B (fast 4-step) and Qwen-Image (Apache-2.0 commercial-friendly).
   - Synchronized 7-language UI translations across all 50 nodes.
   - **BEN3 Model Support (`RMBG`)**: Added `BEN3` ([1038lab/BEN3](https://huggingface.co/1038lab/BEN3))
 
-![BEN3](https://github.com/user-attachments/assets/56bad1de-3373-43b7-9482-e1c6df7a8c77)
-
-
+  ![BEN3](https://github.com/user-attachments/assets/56bad1de-3373-43b7-9482-e1c6df7a8c77)
 
 - **2026/11/23**: Update ComfyUI-RMBG to **v3.4.0** ( [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v340-20261123) )
 
-![RMBG_V3](example_workflows/RMBG_V3.jpg)
+  ![RMBG_V3](example_workflows/RMBG_V3.jpg)
   - Added `RMBG-3.0 (RMBG)` for studio-grade soft transparency on fine hair, fur, glass, and cluttered backgrounds using ComfyUI's native model loaders ([Workflow](example_workflows/RMBG_V3.json)).
 
   ![MultiMatte](example_workflows/MultiMatte.jpg)
@@ -60,10 +58,12 @@ A sophisticated ComfyUI custom node engineered for advanced image background rem
   - Added native Apple Silicon (MPS) GPU acceleration for macOS
   - Optimized ComfyUI startup time from ~15s to <0.1s
   - Full compatibility fixes for `transformers >= 5.0.0`
+ 
 - **2026/07/21**: Update ComfyUI-RMBG to **v3.1.0** ( [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v310-20260721) )
 ![V3 1 0_nodes](https://github.com/user-attachments/assets/b11bb478-1a89-4d05-bd60-a50c9ebd2bbf)
   - Added `Lucida` model to BiRefNet node — BiRefNet fine-tune for transparent objects, camouflage, text/logos, glow/VFX, and illustrations)
   - Added `sensitivity` parameter to BiRefNet node
+  
 - **2026/01/01**: Update ComfyUI-RMBG to **v3.0.0** ( [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v300-20260101) )
 ![V3 0 0_nodes](example_workflows/V3.0.0_nodes.jpg)
 - **2025/12/09**: Update ComfyUI-RMBG to **v2.9.6** ( [update.md](https://github.com/1038lab/ComfyUI-RMBG/blob/main/update.md#v296-20251209) )
