@@ -77,15 +77,26 @@ class AILab_ImageCompareView:
         )
         self.compress_level = 4
 
+    @staticmethod
+    def _ensure_rgba(tensor):
+        if tensor.shape[-1] == 4:
+            return tensor
+        alpha = torch.ones_like(tensor[..., :1])
+        return torch.cat([tensor[..., :3], alpha], dim=-1)
+
+    @staticmethod
+    def _premultiply(tensor):
+        if tensor.shape[-1] == 4:
+            return tensor[..., :3] * tensor[..., 3:4]
+        return tensor[..., :3]
+
     # ── Core entry point ───────────────────────────────────────
     def compare_images(self, image1, image2, mode="left_right",
                        match_size=True, prompt=None, extra_pnginfo=None):
-        # ── Both images provided (required inputs) ──────────────
-        # Ensure RGB (strip alpha if present)
-        t1 = image1[..., :3] if image1.shape[-1] == 4 else image1
-        t2 = image2[..., :3] if image2.shape[-1] == 4 else image2
+        has_alpha = image1.shape[-1] == 4 or image2.shape[-1] == 4
+        t1 = self._ensure_rgba(image1) if has_alpha else image1[..., :3]
+        t2 = self._ensure_rgba(image2) if has_alpha else image2[..., :3]
 
-        # Align batch size
         b1, b2 = t1.shape[0], t2.shape[0]
         if b1 != b2:
             if b1 == 1:
@@ -97,7 +108,6 @@ class AILab_ImageCompareView:
                 t1 = t1[:min_b]
                 t2 = t2[:min_b]
 
-        # Match spatial size if requested (resize image2 → image1)
         if match_size and t1.shape[1:3] != t2.shape[1:3]:
             nchw2 = t2.permute(0, 3, 1, 2)
             resized2 = F.interpolate(
@@ -106,28 +116,30 @@ class AILab_ImageCompareView:
             )
             t2 = torch.clamp(resized2.permute(0, 2, 3, 1), 0.0, 1.0)
 
-        # Safety: if sizes still differ (match_size=False), crop both to the
-        # common minimum so _compose and diff_mask never crash on shape mismatch.
         if t1.shape[1:3] != t2.shape[1:3]:
             min_h = min(t1.shape[1], t2.shape[1])
             min_w = min(t1.shape[2], t2.shape[2])
             t1 = t1[:, :min_h, :min_w, :]
             t2 = t2[:, :min_h, :min_w, :]
 
-        # Save both images to temp directory for frontend interaction
         results = self._save_images([(1, t1), (2, t2)])
 
-        # Difference mask (used by all modes)
-        diff_mask = torch.clamp(torch.abs(t1 - t2).mean(dim=-1), 0.0, 1.0)
+        p1 = self._premultiply(t1)
+        p2 = self._premultiply(t2)
+        if has_alpha:
+            rgb_diff = torch.abs(p1 - p2).mean(dim=-1)
+            alpha_diff = torch.abs(t1[..., 3] - t2[..., 3])
+            diff_mask = torch.clamp(torch.maximum(rgb_diff, alpha_diff), 0.0, 1.0)
+        else:
+            diff_mask = torch.clamp(torch.abs(p1 - p2).mean(dim=-1), 0.0, 1.0)
 
-        # Compose output based on mode
         out_img = self._compose(mode, t1, t2)
 
         return {"ui": {"images": results}, "result": (out_img, diff_mask)}
 
     # ── Mode composition ──────────────────────────────────────
-    @staticmethod
-    def _compose(mode, t1, t2):
+    @classmethod
+    def _compose(cls, mode, t1, t2):
         """Return the composed output tensor for *mode*."""
         if mode == "left_right":
             mid = t1.shape[2] // 2
@@ -140,17 +152,22 @@ class AILab_ImageCompareView:
         elif mode == "overlay":
             out = torch.clamp(0.5 * t1 + 0.5 * t2, 0.0, 1.0)
         elif mode == "difference":
-            out = torch.clamp(torch.abs(t1 - t2), 0.0, 1.0)
+            p1 = cls._premultiply(t1)
+            p2 = cls._premultiply(t2)
+            out = torch.clamp(torch.abs(p1 - p2), 0.0, 1.0)
         elif mode == "side_by_side":
             out = torch.cat([t1, t2], dim=2)
         elif mode == "highlight_diff":
-            # grey base (luminance of image1), red where pixels differ
-            grey = t1.mean(dim=-1, keepdim=True).repeat(1, 1, 1, 3)
-            diff = torch.abs(t1 - t2).mean(dim=-1, keepdim=True)
-            red = torch.zeros_like(t1)
-            red[..., 0] = 1.0  # pure red channel
+            p1 = cls._premultiply(t1)
+            p2 = cls._premultiply(t2)
+            grey = p1.mean(dim=-1, keepdim=True).repeat(1, 1, 1, 3)
+            diff = torch.abs(p1 - p2).mean(dim=-1, keepdim=True)
+            if t1.shape[-1] == 4 and t2.shape[-1] == 4:
+                diff = torch.maximum(diff, torch.abs(t1[..., 3:4] - t2[..., 3:4]))
+            red = torch.zeros_like(p1)
+            red[..., 0] = 1.0
             threshold = 0.15
-            mask = (diff > threshold).expand_as(t1).float()
+            mask = (diff > threshold).expand_as(p1).float()
             out = grey * (1 - mask) + red * mask
         else:
             out = t1

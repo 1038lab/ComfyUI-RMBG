@@ -2086,7 +2086,10 @@ class AILab_ImageCompare:
 
             x = self.padding
             for img, panel in zip(resized_pils, panels):
-                result_pil.paste(img, (x, y_img))
+                if img.mode == "RGBA":
+                    result_pil.paste(img, (x, y_img), img.split()[3])
+                else:
+                    result_pil.paste(img, (x, y_img))
                 if panel is not None and panel_height > 0:
                     y_offset = (
                         y_panel + (panel_height - panel.height)
