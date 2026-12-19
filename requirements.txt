@@ -21,6 +21,5 @@ ftfy
 typing_extensions
 #triton-windows
 
-# FeyNoBg & Finegrain Box Segmenter
-nobg>=0.3.1
+# Optional (FeyNoBg): pip install --no-deps nobg
 # Optional (Finegrain Box Segmenter): pip install --upgrade git+https://github.com/finegrain-ai/refiners.git
