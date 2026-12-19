@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-rmbg"
 description = "A sophisticated ComfyUI custom node engineered for advanced image and video background removal, alpha matting, and precise segmentation of objects, faces, clothing, and fashion elements. Supports BiRefNet V2, AlphaAnything, RMBG-3.0, RMBG-2.0, VRMBG-3.0, MultiMatte, FeyNoBg, Finegrain Box Segmenter, INSPYRENET, BEN, BEN2, BEN3, BiRefNet, Lucida, SDMatte, SAM, SAM2, SAM3, Florence-2, YOLO, Big-Lama, and GroundingDINO, with an interactive Canvas studio, real-time background replacement, and instant VRAM unloading."
-version = "3.6.0"
+version = "3.6.1"
 license = {file = "LICENSE"}
 
 dependencies = [
