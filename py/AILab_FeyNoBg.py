@@ -93,7 +93,7 @@ class AILab_FeyNoBg:
             from nobg.birefnet.modeling_birefnet import BiRefNet, BiRefNetConfig
             from nobg import BiRefNetImageProcessor
         except ImportError as e:
-            raise RuntimeError("The 'nobg' library is required for FeyNoBg. Please run: pip install nobg") from e
+            raise RuntimeError("The 'nobg' library is required for FeyNoBg. Please run: pip install --no-deps nobg") from e
 
         local_cache_dir = os.path.join(folder_paths.models_dir, "RMBG", MODEL_CACHE_NAME)
         os.makedirs(local_cache_dir, exist_ok=True)
