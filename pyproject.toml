@@ -21,7 +21,6 @@ dependencies = [
     "decord",
     "ftfy",
     "typing_extensions",
-    "nobg>=0.3.1",
 ]
     
 [project.urls]
@@ -32,3 +31,4 @@ Repository = "https://github.com/1038lab/ComfyUI-RMBG"
 PublisherId = "ailab"
 DisplayName = "ComfyUI-RMBG"
 Icon = "https://raw.githubusercontent.com/1038lab/ComfyUI-RMBG/main/assets/RMBG.svg"
+
