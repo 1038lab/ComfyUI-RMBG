@@ -6,7 +6,7 @@
   <img src="assets/RMBG.svg" alt="ComfyUI-RMBG Logo" width="120" />
 </picture>
 
-# ComfyUI-RMBG
+# **ComfyUI-RMBG**
 
 <p>
   <a href="https://github.com/1038lab/ComfyUI-RMBG/stargazers"><img src="https://img.shields.io/github/stars/1038lab/ComfyUI-RMBG?style=flat&logo=github&color=181717" alt="GitHub Stars" /></a>
