@@ -1,13 +1,18 @@
 <div align="center">
 
-<img src="assets/RMBG.svg" alt="ComfyUI-RMBG Logo" width="120" />
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/RMBG-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/RMBG.svg" />
+  <img src="assets/RMBG.svg" alt="ComfyUI-RMBG Logo" width="120" />
+</picture>
 
 # ComfyUI-RMBG
 
 <p>
   <a href="https://github.com/1038lab/ComfyUI-RMBG/stargazers"><img src="https://img.shields.io/github/stars/1038lab/ComfyUI-RMBG?style=flat&logo=github&color=181717" alt="GitHub Stars" /></a>
-  <a href="https://huggingface.co/1038lab"><img src="https://img.shields.io/badge/Hugging%20Face-1038lab-FFD21E?style=flat&logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
+    <a href="https://huggingface.co/1038lab"><img src="https://img.shields.io/badge/Hugging%20Face-1038lab-FFD21E?style=flat&logo=huggingface&logoColor=FFD21E" alt="Hugging Face" /></a>
   <a href="https://www.youtube.com/@Ai-Lab-1038"><img src="https://img.shields.io/badge/YouTube-%40Ai--Lab--1038-FF0000?style=flat&logo=youtube&logoColor=white" alt="YouTube" /></a>
+  <a href="https://x.com/1038lab"><img src="https://img.shields.io/badge/-%401038lab-181717?style=flat&logo=x&logoColor=white" alt="X" /></a>
   <a href="https://registry.comfy.org/publishers/ailab/nodes/comfyui-rmbg"><img src="https://img.shields.io/badge/Comfy%20Registry-ComfyUI--RMBG-0066FF?style=flat" alt="Comfy Registry" /></a>
   <a href="https://github.com/1038lab/ComfyUI-RMBG/blob/main/LICENSE"><img src="https://img.shields.io/github/license/1038lab/ComfyUI-RMBG?style=flat&color=blue" alt="License" /></a>
 </p>
