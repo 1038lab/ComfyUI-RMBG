@@ -28,6 +28,9 @@ from contextlib import contextmanager
 
 @contextmanager
 def _sam2_no_jit():
+    if not hasattr(torch.jit, "script"):  # removed in PyTorch 2.16
+        yield
+        return
     _orig = torch.jit.script
     torch.jit.script = lambda x, *a, **k: x
     try:

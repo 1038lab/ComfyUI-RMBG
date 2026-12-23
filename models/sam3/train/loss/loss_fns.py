@@ -196,7 +196,6 @@ def iou_loss(
     return loss.sum() / num_boxes
 
 
-@torch.jit.script
 def _contrastive_align(logits, positive_map):
     positive_logits = -logits.masked_fill(~positive_map, 0)
     negative_logits = logits  # .masked_fill(positive_map, -1000000)
