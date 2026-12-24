@@ -205,9 +205,8 @@ def process_mask(mask_image: Image.Image, invert_output: bool = False, mask_blur
         mask_image = mask_image.filter(ImageFilter.GaussianBlur(radius=mask_blur))
     if mask_offset != 0:
         filter_type = ImageFilter.MaxFilter if mask_offset > 0 else ImageFilter.MinFilter
-        size = abs(mask_offset) * 2 + 1
         for _ in range(abs(mask_offset)):
-            mask_image = mask_image.filter(filter_type(size))
+            mask_image = mask_image.filter(filter_type(3))
     return mask_image
 
 
