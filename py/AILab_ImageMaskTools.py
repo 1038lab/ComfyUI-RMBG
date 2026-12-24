@@ -487,6 +487,8 @@ class AILab_MaskCombiner:
                     result = torch.maximum(result, mask)
             elif mode == "intersection":
                 result = torch.minimum(masks[0], masks[1])
+                for mask in masks[2:]:
+                    result = torch.minimum(result, mask)
             else:
                 result = torch.abs(masks[0] - masks[1])
                 
