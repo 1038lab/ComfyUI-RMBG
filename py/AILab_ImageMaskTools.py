@@ -1337,7 +1337,7 @@ class AILab_MaskExtractor:
                     result_np = image_np * (1 - mask_np) + image_np * mask_np
                 elif background == "Color":
                     r, g, b = self.hex_to_rgb(background_color)
-                    result_np = result_np + (1 - mask_np) * np.array([r, g, b])
+                    result_np = result_np + mask_np * np.array([r, g, b])
             
             result_pil = Image.fromarray(np.clip(result_np * 255, 0, 255).astype(np.uint8))
             return (pil2tensor(result_pil),)
