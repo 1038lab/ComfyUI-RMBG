@@ -565,6 +565,14 @@ class AILab_BaseImageLoader:
             raise
 
     def get_image(self, image_path_or_URL="", image=""):
+        img = self._open_image(image_path_or_URL, image)
+        # Cameras store the rotation in EXIF. Apply it here so that the image,
+        # the mask and the reported size agree.
+        if img is not None and img.getexif().get(0x0112, 1) != 1:
+            img = ImageOps.exif_transpose(img)
+        return img
+
+    def _open_image(self, image_path_or_URL="", image=""):
         if not image_path_or_URL and (not image or image == ""):
             return None
 
