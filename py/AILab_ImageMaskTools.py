@@ -1175,7 +1175,7 @@ class AILab_ImageCombiner:
             y = int(bg_h * position_y / 100 - fg_h / 2)
             
             new_fg = Image.new('RGBA', (bg_w, bg_h), (0, 0, 0, 0))
-            new_fg.paste(fg_pil, (x, y), fg_pil)
+            new_fg.paste(fg_pil, (x, y))
             fg_pil = new_fg
             
             if bg_pil.mode != 'RGBA':
