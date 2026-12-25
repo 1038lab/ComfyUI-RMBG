@@ -1154,12 +1154,16 @@ class AILab_ImageCombiner:
         if len(background.shape) == 3:
             background = background.unsqueeze(0)
         
-        batch_size = foreground.shape[0]
+        if foreground_mask is not None and len(foreground_mask.shape) == 2:
+            foreground_mask = foreground_mask.unsqueeze(0)
+        
+        # A shorter batch is repeated, so one background works for many foregrounds
+        batch_size = max(foreground.shape[0], background.shape[0])
         output_images = []
         
         for b in range(batch_size):
-            fg_pil = tensor2pil(foreground[b])
-            bg_pil = tensor2pil(background[b])
+            fg_pil = tensor2pil(foreground[b % foreground.shape[0]])
+            bg_pil = tensor2pil(background[b % background.shape[0]])
             
             if fg_pil.mode != 'RGBA':
                 fg_pil = fg_pil.convert('RGBA')
@@ -1170,7 +1174,7 @@ class AILab_ImageCombiner:
                 fg_pil = fg_pil.resize((new_width, new_height), Image.LANCZOS)
             
             if foreground_mask is not None:
-                mask_tensor = foreground_mask[b] if len(foreground_mask.shape) > 2 else foreground_mask
+                mask_tensor = foreground_mask[b % foreground_mask.shape[0]]
                 mask_pil = Image.fromarray(np.uint8(mask_tensor.cpu().numpy() * 255))
                 if mask_pil.size != fg_pil.size:
                     mask_pil = mask_pil.resize(fg_pil.size, Image.LANCZOS)
