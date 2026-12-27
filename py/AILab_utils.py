@@ -221,13 +221,15 @@ def resolve_local_text_encoder(args):
 
 
 def safe_torch_load(path, map_location=None):
-    """Load checkpoint weights on both PyTorch >=2.6 (weights_only=True default) and older torch.
-    Prefers weights_only=True and falls back to the legacy load call only when needed."""
+    """Load checkpoint weights with explicit weights_only=True on PyTorch where it is the
+    default (>=2.6). On older PyTorch (weights_only default False or argument absent),
+    calls torch.load unchanged so legacy behaviour is preserved."""
+    import inspect
     kwargs = {} if map_location is None else {'map_location': map_location}
-    try:
+    param = inspect.signature(torch.load).parameters.get('weights_only')
+    if param is not None and param.default is not False:
         return torch.load(path, weights_only=True, **kwargs)
-    except Exception:
-        return torch.load(path, **kwargs)
+    return torch.load(path, **kwargs)
 
 def tensor2pil(image: torch.Tensor) -> Image.Image:
     return Image.fromarray(np.clip(255.0 * image.cpu().numpy().squeeze(), 0, 255).astype(np.uint8))
