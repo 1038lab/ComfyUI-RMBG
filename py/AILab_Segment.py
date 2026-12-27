@@ -28,7 +28,7 @@ from torch.hub import download_url_to_file
 import folder_paths
 import comfy.model_management
 from segment_anything import sam_model_registry, SamPredictor
-from AILab_utils import get_device, patch_transformers_bert, resolve_local_text_encoder, clean_vram, unload_model, process_mask, apply_background_color, image2mask, pil2tensor, tensor2pil
+from AILab_utils import get_device, patch_transformers_bert, resolve_local_text_encoder, clean_vram, unload_model, process_mask, apply_background_color, image2mask, pil2tensor, tensor2pil, safe_torch_load
 
 SAM_MODELS = {
     "sam_vit_h (2.56GB)": {
@@ -209,7 +209,7 @@ class Segment:
         model_type = SAM_MODELS[model_name]["model_type"]
         
         sam = sam_model_registry[model_type]()
-        state_dict = torch.load(sam_checkpoint_path)
+        state_dict = safe_torch_load(sam_checkpoint_path, map_location="cpu")
         sam.load_state_dict(state_dict, strict=False)
         
         sam_device = comfy.model_management.get_torch_device()
@@ -237,11 +237,12 @@ class Segment:
             patch_transformers_bert()
             resolve_local_text_encoder(dino_model_args)
             dino = self.build_model(dino_model_args)
-            checkpoint = torch.load(
+            checkpoint = safe_torch_load(
                 self.get_local_filepath(
                     DINO_MODELS[model_name]["model_url"],
                     "grounding-dino"
-                )
+                ),
+                map_location="cpu",
             )
             dino.load_state_dict(self.clean_state_dict(checkpoint['model']), strict=False)
             device = comfy.model_management.get_torch_device()

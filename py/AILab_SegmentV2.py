@@ -10,7 +10,7 @@ import folder_paths
 from segment_anything import sam_model_registry, SamPredictor
 
 from AILab_ImageMaskTools import pil2tensor, tensor2pil
-from AILab_utils import get_device, patch_transformers_bert, resolve_local_text_encoder, clean_vram, unload_model, get_or_download_model_file, process_mask, apply_background_color
+from AILab_utils import get_device, patch_transformers_bert, resolve_local_text_encoder, clean_vram, unload_model, get_or_download_model_file, process_mask, apply_background_color, safe_torch_load
 
 SAM_MODELS = {
     "sam_vit_h (2.56GB)": {
@@ -147,7 +147,7 @@ class SegmentV2:
                 args = SLConfig.fromfile(config_path)
                 resolve_local_text_encoder(args)
                 model = build_model(args)
-                checkpoint = torch.load(weights_path, map_location="cpu")
+                checkpoint = safe_torch_load(weights_path, map_location="cpu")
                 model.load_state_dict(clean_state_dict(checkpoint["model"]), strict=False)
                 model.eval()
                 model.to(device)
@@ -159,7 +159,7 @@ class SegmentV2:
             if sam_key not in self.sam_model_cache:
                 try:
                     sam = sam_model_registry[sam_info["model_type"]]()
-                    state_dict = torch.load(sam_ckpt_path, map_location="cpu")
+                    state_dict = safe_torch_load(sam_ckpt_path, map_location="cpu")
                     sam.load_state_dict(state_dict, strict=False)
                     sam.to(device)
                     self.sam_model_cache[sam_key] = SamPredictor(sam)

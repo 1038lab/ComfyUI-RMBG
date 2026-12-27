@@ -46,6 +46,15 @@ def cropimage(image, w, h):
 DEVICE = get_torch_device()
 folder_paths.add_model_folder_path("rmbg", os.path.join(folder_paths.models_dir, "RMBG"))
 
+def load_lama_model(path, map_location):
+    """Load a Big-Lama TorchScript archive. The public TorchScript loader was removed
+    in PyTorch 2.16; the internal serialization loader still reads the same archive."""
+    jit_load = getattr(torch.jit, "load", None)
+    if jit_load is not None:
+        return jit_load(path, map_location=map_location)
+    return torch.jit._serialization.load(path, map_location=map_location)
+
+
 class AILab_LamaRemover:
     @classmethod
     def INPUT_TYPES(s):
@@ -88,11 +97,11 @@ class AILab_LamaRemover:
             self.download_model()
         
         try:
-            self.model = torch.jit.load(self.model_path, map_location=self.device)
+            self.model = load_lama_model(self.model_path, map_location=self.device)
         except Exception as e:
             print(f"Can't use comfy device: {str(e)}")
             self.device = "cuda" if torch.cuda.is_available() else "cpu"
-            self.model = torch.jit.load(self.model_path, map_location=self.device)
+            self.model = load_lama_model(self.model_path, map_location=self.device)
         
         self.model.eval()
         self.model.to(self.device)

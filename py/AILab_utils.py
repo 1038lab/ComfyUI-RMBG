@@ -59,8 +59,61 @@ def unload_model(loader_or_model, attr_name="model"):
     clean_vram()
 
 
+def _patch_transformers_bert_v5():
+    """Compatibility for GroundingDINO (bertwarper.py) on transformers 5.x.
+    bertwarper expects pre-5.0 Bert methods and mask handling. Only patches when
+    the pre-5.0 API (past_key_values_length in BertEmbeddings) is absent."""
+    try:
+        import inspect
+        from transformers.models.bert.modeling_bert import BertEmbeddings
+        if 'past_key_values_length' in str(inspect.signature(BertEmbeddings.forward)):
+            return False
+    except Exception:
+        return False
+    try:
+        import torch
+        from torch import nn
+        import groundingdino.models.GroundingDINO.bertwarper as bw
+        if getattr(bw, '_rmbg_v5_patched', False):
+            return True
+
+        def _v5_warper_init(self, bert_model):
+            nn.Module.__init__(self)
+            self.config = bert_model.config
+            self.embeddings = bert_model.embeddings
+            self.encoder = bert_model.encoder
+            self.pooler = bert_model.pooler
+            self.__dict__['_bm'] = bert_model
+
+        def _v5_warper_forward(self, input_ids=None, attention_mask=None, token_type_ids=None,
+                               position_ids=None, head_mask=None, inputs_embeds=None,
+                               encoder_hidden_states=None, encoder_attention_mask=None,
+                               past_key_values=None, use_cache=None, output_attentions=None,
+                               output_hidden_states=None, return_dict=None):
+            if isinstance(attention_mask, torch.Tensor) and attention_mask.dim() == 3:
+                dt = self.embeddings.word_embeddings.weight.dtype
+                m = attention_mask[:, None, :, :].to(dtype=torch.bool)
+                bias = torch.zeros(m.shape, dtype=dt, device=m.device)
+                bias.masked_fill_(~m, torch.finfo(dt).min)
+                attention_mask = bias
+            return self.__dict__['_bm'](
+                input_ids=input_ids, attention_mask=attention_mask, token_type_ids=token_type_ids,
+                position_ids=position_ids, inputs_embeds=inputs_embeds,
+                encoder_hidden_states=encoder_hidden_states, encoder_attention_mask=encoder_attention_mask,
+                use_cache=False, output_attentions=output_attentions,
+                output_hidden_states=output_hidden_states, return_dict=return_dict)
+
+        bw.BertModelWarper.__init__ = _v5_warper_init
+        bw.BertModelWarper.forward = _v5_warper_forward
+        bw._rmbg_v5_patched = True
+        return True
+    except Exception:
+        return False
+
 def patch_transformers_bert():
     """Ensure BertModel and BertModelWarper compatibility for GroundingDINO on transformers >= 5.0."""
+    if _patch_transformers_bert_v5():
+        return
     try:
         def _get_head_mask(self, head_mask=None, num_hidden_layers=12, is_attention_chunked=False):
             if head_mask is not None:
@@ -166,6 +219,15 @@ def resolve_local_text_encoder(args):
         pass
     return args
 
+
+def safe_torch_load(path, map_location=None):
+    """Load checkpoint weights on both PyTorch >=2.6 (weights_only=True default) and older torch.
+    Prefers weights_only=True and falls back to the legacy load call only when needed."""
+    kwargs = {} if map_location is None else {'map_location': map_location}
+    try:
+        return torch.load(path, weights_only=True, **kwargs)
+    except Exception:
+        return torch.load(path, **kwargs)
 
 def tensor2pil(image: torch.Tensor) -> Image.Image:
     return Image.fromarray(np.clip(255.0 * image.cpu().numpy().squeeze(), 0, 255).astype(np.uint8))

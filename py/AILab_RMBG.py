@@ -30,7 +30,7 @@ import sys
 import importlib.util
 import types
 
-from AILab_utils import get_device, clean_vram, unload_model, tensor2pil, pil2tensor
+from AILab_utils import get_device, clean_vram, unload_model, tensor2pil, pil2tensor, safe_torch_load
 device = get_device()
 
 folder_paths.add_model_folder_path("rmbg", os.path.join(folder_paths.models_dir, "RMBG"))
@@ -222,7 +222,7 @@ class RMBGModel(BaseModelLoader):
                             except Exception as load_error:
                                 pytorch_weights = os.path.join(cache_dir, "pytorch_model.bin")
                                 if os.path.exists(pytorch_weights):
-                                    self.model.load_state_dict(torch.load(pytorch_weights, map_location="cpu"))
+                                    self.model.load_state_dict(safe_torch_load(pytorch_weights, map_location="cpu"))
                                 else:
                                     raise RuntimeError(f"Failed to load weights: {str(load_error)}")
                             break
